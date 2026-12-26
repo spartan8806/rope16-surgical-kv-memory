@@ -5,13 +5,48 @@
 [![Base Model](https://img.shields.io/badge/Bonsai_&_Qwen_Architecture-Ternary--Bonsai--2.5--27B_(qwen35)-334155?style=for-the-badge)](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF)
 [![Weights Status](https://img.shields.io/badge/Weights-Closed_Stage--1_(Public_MITNC--1.0_Planned)-d97706?style=for-the-badge)](#staged-release--licensing-mitnc-10)
 
-RoPE-16 is a memory system for local language models that lets them store, recall, update, and selectively forget information after their conversation context is cleared. It passed 101 out of 101 tests in our controlled evaluations, with additional results from public benchmark subsets documented below.
+RoPE-16 is a memory system for local language models that lets them store, recall, update, and selectively forget information after their conversation context is cleared.
+
+Our evaluations separate two distinct tiers of testing so capabilities and current limits are easy to read at a glance:
+- **Controlled internal evaluations (`101 / 101` passed):** Targeted post-wipe tests built to verify exact storage, `O(1)` in-place updates, in-RAM + file-offset (`0x00` `pwrite`) selective forgetting, `1.01M`-token prose multi-hop chains, and `1.22M`-token codebase function reconstruction and blind modification on a single `12 GB` RTX 3060.
+- **Public benchmark subsets (unmodified external scorers, stratified subsets):** Offline zero-context runs on deterministic subsets of `LoCoMo` (`49.40%` Token F1 across `120 / 1,986` QAs), `LongMemEval_S` (`9 / 14` rubric, `7 / 14` strict substring across `14 / 500` `~125K`-token histories), `BABILong 128K` (`4 / 9` EM), and `BABILong 1M` (`1 / 2` EM). These measure out-of-distribution generalization on consumer hardware and are reported strictly as subset results rather than full-benchmark leaderboard claims.
 
 ![RoPE-16 Surgical KV-Slot Memory Banner](docs/og-banner.svg)
 
 > **Staged Release Status (Stage-1 Paper, Verification Suite & Receipts):**  
 > All technical documentation ([`paper/RoPE16-Surgical-KV-Memory.pdf`](paper/RoPE16-Surgical-KV-Memory.pdf)), evaluation harnesses ([`benchmarks/`](benchmarks/)), and signed raw JSON verification logs ([`results/`](results/)) are published here and on our static **[GitHub Pages Project & Trace Explorer](https://spartan8806.github.io/rope16-surgical-kv-memory/)**.  
 > **Public Weights Roadmap:** The `333 KiB` trained sidecar compressor weights (`49,393` parameters) and native C++17 `ROPE16C5` runtime engine are currently held closed during initial technical peer review, with **public weight and engine release planned in time under `MITNC-1.0`**.
+
+---
+
+## Concrete Example: Store → Wipe → Recall → Update → Forget
+
+Unlike text RAG (which stores raw paragraphs in an external database and pastes them back into the prompt) or full KV snapshots (which cannot selectively erase facts), `RoPE-16` (`ROPE16C5` / `v5.0`) commits merged pre-RoPE `(K, V)` latent slots — quantized with 4-bit Group-32 `K_rope [0..63]` and 3-bit `FWHT-64` `K_sem [64..255]` + `V` (`13,968 B` `.kv` slab + `128 B` RAM index = `14,096 B/slot`) — directly across the `16` native RoPE attention layers (`L3, L7, ..., L63`), storing **`0` raw text strings and `0` token IDs on disk**:
+
+```text
+1. STORE    User: "Gateway API runs on port 8531; emergency deploy key is KESTREL-9410."
+            └─► Sidecar compresses pre-RoPE (K, V) vectors across L3..L63 into quantized latent slots
+                (13,968 B/slot .kv file slab + 128 B/slot RAM index = 14,096 B/slot; 0 raw text or token IDs).
+
+2. WIPE     Runtime executes full context + recurrent state clear (llama_memory_clear):
+            └─► 0 conversation KV tokens remain; 100% (0 B) of the 149.6 MiB DeltaNet buffer is discarded.
+
+3. RECALL   User (fresh empty session): "Which port is the Gateway API on?"
+            └─► Router mounts matching latent slots into L3..L63 ─► "Port 8531."
+
+4. UPDATE   User: "Update: Gateway API moved to port 8765."
+            └─► Contradicted port slots are zeroed and recycled in O(1) space ─► subsequent recall returns "8765."
+
+5. FORGET   User: "Forget the emergency deploy key."
+            └─► Surgical 0x00 erase zeroes the deploy-key clause in RAM (active = 0) and overwrites its
+                byte range in the .kv file with 0x00 via OS pwrite (reclaiming the slot indices for reuse):
+                • "What is the emergency deploy key?" ─► "Not in memory." (no recall across tested prompts)
+                • "Which port is the Gateway API on?" ─► "Port 8765."     (sibling fact preserved)
+```
+
+> **Format & Erasure Scope Notes:**  
+> - **Slot format lineage:** Earlier prototypes (`ROPE16S2`, `v1.0–v3.0`, Paper §3.4) used uncompressed per-token `INT8` slots (`33,940 B` / `33.14 KiB` per slot, including `32,768 B` INT8 `K/V`), and `v4.0` (`ROPE16M4`, Paper §3.7) used 4-bit `Q4_LUT` slabs (`18,432 B` `.kv` + `128 B` RAM index). Current `v5.0` (`ROPE16C5`, Paper §3.8) combines neural multi-token merging (`1.295×–1.56×` measured token-to-slot compression) with mixed 4-bit `K_rope` + 3-bit `FWHT-64` `K_sem/V` slabs (`13,968 B` `.kv` + `128 B` RAM index = `14,096 B/slot`, auto-migrating legacy `ROPE16S2` files on load).  
+> - **Logical / file-offset `0x00` overwrite vs. SSD flash sanitization:** `Forget` zeroes the in-RAM index record (`active = 0`, `emb64 = 0`, `sem48 = 0`) and overwrites the exact slot byte offsets in the OS index and `.kv` files via `pwrite(..., 0x00)` (where `0x00` FP16 scales decode to `0.0f`). It does **not** issue hardware NVMe Secure Erase / NAND block-sanitization commands across SSD Flash Translation Layer (FTL) wear-leveling. Non-recall is validated behaviorally on direct, paraphrased, and adversarial 8-hex-prefix completion prompts in our logged test suites (`"Not in memory."`), not via white-box membership-inference or NAND-forensic proofs.
 
 ---
 
@@ -23,13 +58,15 @@ Hybrid recurrent–attention reasoning models such as **Prism ML's `Ternary-Bons
 2. **Post-Decoder Residual Memory Adapters (`l_out-63`) Collapse on Multi-Paragraph Reasoning:** Across five generations of trained `126.3M`-parameter residual adapters (`MemLayer-01..05`), post-Block-63 injection reached `67.3%` on synthetic templates but collapsed on free-form prose (`0/17` to `1/4`) because `<think>` reasoning across Blocks `0..63` has zero visibility into post-decoder memory.
 3. **The Mechanistic Discovery (`DeltaNet` vs. `RoPE-16`):** Isolating Bonsai's `156.9 MiB` DeltaNet-only recurrent state with RoPE KV cleared produced **`0.0%` standalone fact recall (`[Measured]`)**. Inside a frozen 64-block hybrid stack, the `48` DeltaNet blocks carry transient local syntax, while the **`16` sparse RoPE attention blocks (`L3..L63`) act as the model's global associative retrieval bus**.
 
-**`RoPE-16 Compressed v5.0` (`ROPE16C5`)** discards **`100%` (`0 B`) of the `150 MiB` DeltaNet state** and **`100%` of conversation KV history** between turns while injecting **neurally merged, Full-Rank Rademacher Walsh-Hadamard 3-bit quantized (`FWHT-64 kQ3Lut`) pre-RoPE `(Kcur_normed, Vcur)` latent slots (`13,968 B` NVMe slab + `128 B` RAM index, `0` raw text and `0` token IDs stored on disk, `0` base-weight modifications)** directly into all `16` native RoPE layers.
+**`RoPE-16 Compressed v5.0` (`ROPE16C5`)** discards **`100%` (`0 B`) of the `150 MiB` DeltaNet state** and **`100%` of conversation KV history** between turns while injecting **neurally merged, mixed 4-bit (`K_rope [0..63]`) + Full-Rank Rademacher Walsh-Hadamard 3-bit (`FWHT-64 kQ3Lut` on `K_sem [64..255]` and `V`) pre-RoPE `(Kcur_normed, Vcur)` latent slots (`13,968 B` `.kv` file slab + `128 B` RAM index = `14,096 B/slot`, `0` raw text and `0` token IDs stored on disk, `0` base-weight modifications)** directly into all `16` native RoPE layers.
 
 ---
 
-## Key Empirical Results (Single `12 GB` NVIDIA RTX 3060 · `15 GiB` RAM · `0 B` Extra VRAM)
+## Empirical Results (Single `12 GB` NVIDIA RTX 3060 · `15 GiB` RAM · `0 B` Extra VRAM)
 
-### A. Controlled Million-Token Latent-Memory, Functional Codebase & Cognitive Suites (`101 / 101 = 100.0%`)
+Results below are split into **(A) controlled internal test suites** designed to stress surgical memory mechanics (`101 / 101`), and **(B) standardized third-party public benchmark subsets** run unmodified to measure general conversational and long-context behavior (`49.40%` `LoCoMo` subset F1, `9 / 14` `LongMemEval_S` subset rubric, `4 / 9` `BABILong 128K` subset EM, `1 / 2` `BABILong 1M` subset EM).
+
+### A. Controlled Internal Evaluations: Million-Token Memory, Codebase & Cognitive Suites (`101 / 101 = 100.0%`)
 
 Every probe below executes after a **complete context and DeltaNet wipe (`0` prior chat KV tokens, `0` DeltaNet recurrent bytes retained, `0` raw source text stored on disk)**:
 
@@ -55,7 +92,9 @@ Every probe below executes after a **complete context and DeltaNet wipe (`0` pri
 
 ---
 
-## Quick Start: Verify Every Published Score Offline in 2 Seconds (Zero GPU Required)
+## Re-score saved outputs
+
+Because Stage-1 holds the `333 KiB` compressor weights and C++ daemon closed during peer review, the command below does **not** run live model inference — it re-runs the official and deterministic scoring functions offline over the saved raw evaluation outputs in [`results/`](results/) in ~2 seconds (zero GPU required):
 
 ```bash
 git clone https://github.com/spartan8806/rope16-surgical-kv-memory.git
@@ -63,7 +102,7 @@ cd rope16-surgical-kv-memory
 python benchmarks/reproduce_official_scores_offline.py
 ```
 
-`reproduce_official_scores_offline.py` re-runs the unmodified official `LoCoMo` `PorterStemmer` Token F1 scorer, the unmodified `BABILong` `compare_answers` Exact Match scorer, `LongMemEval_S` checks, `Gate-14`, `1M` Prose, and `1.22M` 21-Repository Codebase + Compiled Blind-Modification assertions directly over the raw logged outputs in [`results/`](results/).
+`reproduce_official_scores_offline.py` re-executes the unmodified official `LoCoMo` `PorterStemmer` Token F1 scorer, the unmodified `BABILong` `compare_answers` Exact Match scorer, `LongMemEval_S` checks, `Gate-14`, `1M` Prose, and `1.22M` 21-Repository Codebase + Compiled Blind-Modification assertions directly against the logged JSON receipts in [`results/`](results/).
 
 ---
 
@@ -75,9 +114,9 @@ Standard `1M`-token FP16 KV caches require an estimated `~61.0 GiB` of GPU VRAM 
 ### 2. Editable Neural Memory Without RAG (Latent KV Slots vs. External Text/Vector Retrieval)
 Unlike text-chunk RAG pipelines that store plaintext documents in external vector databases and stuff retrieved paragraphs back into the prompt, `ROPE16C5` stores **zero raw text strings and zero vocabulary token IDs on disk**. Instead, a PyTorch-trained `49,393`-parameter (`333 KiB`) sidecar compressor (`SalienceGateNet` + `SpanAbsorbNet` + `MultiplicityBiasNet`, protecting mid-word BPE subword boundaries) merges multi-token spans directly in pre-RoPE `(Kcur_normed, Vcur)` representation space and encodes them via **Zero-Nullspace Full-Rank Rademacher Walsh-Hadamard 3-bit quantization (`FWHT-64 kQ3Lut`, `cos = 0.9855`)**. On read turns, a 3-tier structural entry-geometry 3-hop router (`182–757 ms` at `1M+` tokens) mounts selected latent slots directly into all `16` native RoPE attention layers (`L3..L63`) — enabling compiled C/Python function reconstruction and blind behavioral code modification without original source text (`58/58 = 100%`).
 
-### 3. Selective Forgetting in LLMs (Physical `0x00` Machine Unlearning & Chained Updates)
-Full context windows and state dumps fail selective forgetting `100%` of the time (`16/16` `[Measured]` retention leak), while LoRA/weight unlearning risks collateral catastrophic forgetting. Because `FWHT-64` FP16 group scales decode `0x00` bytes to exact `0.0f`, `ROPE16C5` performs **attention-guided surgical `0x00` erasure** (`L31..L63` retrieval attention + `emb64` value alignment + rarest-identifier entity locking):
-- **Deterministic Selective Forgetting:** Physically zeroes targeted sub-clause slabs in RAM and on NVMe (`2.79s` at `1M` tokens), returning `"Not in memory."` even under adversarial prefix-completion coaxing (`0` hex tail leakage) while preserving same-file sibling facts `100%`.
+### 3. Selective Forgetting in LLMs (Surgical `0x00` Slot Overwrite & Chained Updates)
+Full context windows and state dumps fail selective forgetting `100%` of the time (`16/16` `[Measured]` retention leak), while LoRA/weight unlearning risks collateral catastrophic forgetting. Because `FWHT-64` and `kQ4Lut` FP16 group scales decode `0x00` bytes to exact `0.0f`, `ROPE16C5` performs **attention-guided surgical `0x00` slot zeroing** (`L31..L63` retrieval attention + `emb64` value alignment + rarest-identifier entity locking):
+- **Targeted In-RAM & File-Offset Zeroing:** Zeroes targeted sub-clause index entries in RAM (`active = 0`) and overwrites their byte ranges in the OS index and `.kv` files via `pwrite(..., 0x00)` (`2.79s` at `1M` tokens; file-level overwrite rather than SSD FTL NAND sanitization). Across our validated direct, paraphrase, and 8-hex-prefix completion prompts, erased targets returned `"Not in memory."` (`0` recalled hex tail characters in tested coaxing) while preserving same-file sibling facts `100%`.
 - **`O(1)` Chained Updates & Supersession:** Automatically detects contradicted attributes/constants, zeroes obsolete slots, and recycles freed slot indices in `O(1)` space (verified across a 7-deep live port refactor return-trip at `1.22M` code tokens).
 
 ### 4. Long-Term Memory for Bonsai and Qwen (`qwen35` Hybrid DeltaNet–RoPE & Pure-RoPE GQA)
@@ -96,6 +135,6 @@ Full context windows and state dumps fail selective forgetting `100%` of the tim
 
 ## Staged Release & Licensing (`MITNC-1.0`)
 
-- **Closed-Weight Preview (Stage 1):** The `49,393`-parameter compressor weights (`rope16_compressor_v5.bin`) and C++17 `ROPE16C5` runtime daemon remain private during initial peer review during initial peer review.
+- **Closed-Weight Preview (Stage 1):** The `49,393`-parameter compressor weights (`rope16_compressor_v5.bin`) and C++17 `ROPE16C5` runtime daemon remain private during initial peer review.
 - **Planned Public Weights (Stage 2):** Full weight and C++ engine release is planned under **`MITNC-1.0` (MIT + No Claude License)**.
 - **Published Evaluation Suite & Client (`MITNC-1.0`):** See [`LICENSE`](LICENSE) and [`CITATION.cff`](CITATION.cff).
