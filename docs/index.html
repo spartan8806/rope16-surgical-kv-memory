@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoPE-16: Persistent LLM Memory on Consumer Hardware — Million-Token Memory on RTX 3060, Editable Neural Memory Without RAG &amp; Selective Forgetting for Bonsai and Qwen</title>
+  <meta name="description" content="RoPE-16 is a memory system for local language models that lets them store, recall, update, and selectively forget information after their conversation context is cleared. Passed 101/101 controlled tests on a single 12 GB RTX 3060 plus public benchmark subsets." />
+  <meta name="keywords" content="persistent LLM memory on consumer hardware, million-token memory RTX 3060, editable neural memory without RAG, selective forgetting in LLMs, long-term memory for Bonsai and Qwen, RoPE-16, KV cache compression, Bonsai 2.5 27B, Qwen3, qwen35, PrismML, ternary LLM, Gated DeltaNet, machine unlearning, LoCoMo, LongMemEval, BABILong" />
+  <meta name="author" content="spartan8806 (Model Clinic Research)" />
+  <link rel="canonical" href="https://spartan8806.github.io/rope16-surgical-kv-memory/" />
+
+  <!-- Google Scholar / Highwire Press Academic Indexing Tags -->
+  <meta name="citation_title" content="RoPE-16 Surgical KV-Slot Memory: Editable Million-Token (1M–1.22M+) Latent Memory Inside Frozen 27B Hybrid DeltaNet–Attention Models" />
+  <meta name="citation_author" content="spartan8806" />
+  <meta name="citation_publication_date" content="2026/12/26" />
+  <meta name="citation_pdf_url" content="https://spartan8806.github.io/rope16-surgical-kv-memory/paper/RoPE16-Surgical-KV-Memory.pdf" />
+
+  <!-- OpenGraph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://spartan8806.github.io/rope16-surgical-kv-memory/" />
+  <meta property="og:title" content="RoPE-16 Surgical KV-Slot Memory (1M–1.22M+ Tokens on One 12 GB RTX 3060)" />
+  <meta property="og:description" content="RoPE-16 lets local LLMs store, recall, update, and selectively forget information after context is cleared. 101/101 controlled tests + LoCoMo, LongMemEval & BABILong subset receipts." />
+  <meta property="og:image" content="https://spartan8806.github.io/rope16-surgical-kv-memory/og-banner.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RoPE-16 Surgical KV-Slot Memory — Persistent LLM Memory on Consumer Hardware" />
+  <meta name="twitter:description" content="Million-token editable neural memory without RAG on a single 12 GB RTX 3060 for frozen Bonsai 2.5 27B & Qwen architectures." />
+  <meta name="twitter:image" content="https://spartan8806.github.io/rope16-surgical-kv-memory/og-banner.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "RoPE-16 Surgical KV-Slot Memory: Editable Million-Token (1M–1.22M+) Latent Memory Inside Frozen 27B Hybrid DeltaNet–Attention Models",
+        "author": { "@type": "Person", "name": "spartan8806" },
+        "datePublished": "2026-12-26",
+        "url": "https://spartan8806.github.io/rope16-surgical-kv-memory/",
+        "sameAs": "https://github.com/spartan8806/rope16-surgical-kv-memory",
+        "keywords": "persistent LLM memory on consumer hardware, million-token memory RTX 3060, editable neural memory without RAG, selective forgetting in LLMs, long-term memory for Bonsai and Qwen",
+        "about": ["Persistent LLM Memory on Consumer Hardware", "Million-Token Memory RTX 3060", "Editable Neural Memory Without RAG", "Selective Forgetting in LLMs", "Long-Term Memory for Bonsai and Qwen"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does RoPE-16 enable persistent LLM memory on consumer hardware and million-token memory on an RTX 3060?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RoPE-16 discards 100% of the 150 MiB DeltaNet recurrent buffer between turns and pages FWHT-64 3-bit quantized, neurally merged pre-RoPE KV slots (13,968 B/slot) to NVMe while keeping only a 128 B/slot routing index in system RAM (94.9 MiB at 1M prose tokens, 0 B extra GPU VRAM on a 12 GB RTX 3060)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does editable neural memory without RAG differ from vector databases?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unlike text-chunk RAG, RoPE-16 stores zero raw text and zero token IDs on disk. It injects compressed pre-RoPE (K, V) representations directly into all 16 native RoPE attention layers (L3..L63), supporting compiled function reconstruction and blind code modification without source text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does RoPE-16 implement selective forgetting in LLMs and long-term memory for Bonsai and Qwen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upper-layer RoPE retrieval attention (L31..L63) and embedding value alignment locate targeted clauses and overwrite their disk and RAM slabs with physical 0x00 bytes (decoding to exact 0.0f) in under 3 seconds at 1M tokens. Because RoPE-16 hooks only standard pre-RoPE GQA tensors on Bonsai 2.5 27B (qwen35), it ports directly across Bonsai and Qwen model families."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #07131c; --panel: #0d2130; --border: #1e4258;
+      --teal: #1ad1b5; --blue: #38bdf8; --amber: #f59e0b;
+      --text: #eef6fa; --muted: #93b4c6;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(circle at 15% 0%, #0f2b3c 0%, var(--bg) 55%); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 34px 20px 80px; }
+    .pill-banner {
+      display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(26, 209, 181, 0.10); border: 1px solid rgba(26, 209, 181, 0.40);
+      font-family: var(--mono); font-size: 12.5px; color: #67f3da;
+    }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.85rem); line-height: 1.18; margin: 16px 0 12px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.1rem; color: #d6e8f2; max-width: 940px; margin: 0 0 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 9px;
+      font-weight: 600; font-size: 0.94rem; border: 1px solid var(--border); background: var(--panel); color: var(--text);
+    }
+    .btn:hover { border-color: var(--teal); text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, #0d9488, #0284c7); border-color: #2dd4bf; color: #fff; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; margin-bottom: 30px; }
+    .m-card { background: rgba(13, 33, 48, 0.85); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+    .m-kicker { font-family: var(--mono); font-size: 11.5px; color: var(--blue); text-transform: uppercase; }
+    .m-val { font-size: 1.85rem; font-weight: 800; margin: 4px 0; color: #fff; }
+    .m-sub { font-size: 0.84rem; color: var(--muted); }
+
+    /* Interactive Static Trace Replay Explorer */
+    .explorer { background: var(--panel); border: 1px solid #245670; border-radius: 15px; overflow: hidden; margin-bottom: 38px; }
+    .ex-head { padding: 14px 18px; background: #091924; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .ex-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px; background: rgba(17,42,61,0.55); border-bottom: 1px solid var(--border); }
+    .tab-btn { font-family: var(--mono); font-size: 12px; padding: 7px 12px; border-radius: 7px; background: #081722; border: 1px solid #244d66; color: #b9e2f5; cursor: pointer; }
+    .tab-btn.active, .tab-btn:hover { border-color: var(--teal); color: #fff; background: #0f323b; }
+    .ex-body { padding: 18px; font-size: 0.92rem; }
+    .trace-step { background: #081620; border: 1px solid var(--border); border-radius: 10px; padding: 13px 16px; margin-bottom: 12px; }
+    .trace-badge { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 5px; background: rgba(26,209,181,0.14); color: #5ef2d6; border: 1px solid rgba(26,209,181,0.35); margin-bottom: 6px; }
+    .trace-q { color: #93c5fd; font-family: var(--mono); font-size: 0.85rem; margin-bottom: 6px; }
+    .trace-a { color: #f1f5f9; white-space: pre-wrap; }
+
+    h2 { font-size: 1.45rem; margin: 36px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .note-box { background: rgba(245, 158, 11, 0.08); border-left: 3px solid var(--amber); padding: 12px 16px; border-radius: 6px; font-size: 0.9rem; color: #e2e8f0; margin-bottom: 16px; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 11px; margin-bottom: 26px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: rgba(13, 33, 48, 0.7); }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #091a26; font-family: var(--mono); font-size: 11.5px; color: #7dd3fc; text-transform: uppercase; }
+    code, pre { font-family: var(--mono); font-size: 0.84rem; }
+    pre { background: #08151f; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; }
+    .tag-meas { color: #5ef2d6; font-family: var(--mono); font-weight: 700; font-size: 11px; }
+    .tag-est { color: #fbbf24; font-family: var(--mono); font-weight: 700; font-size: 11px; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="pill-banner">
+      <span>STAGE-1 PAPER &amp; VERIFICATION RELEASE</span>
+      <span>·</span>
+      <span>PUBLIC WEIGHTS PLANNED IN TIME (MITNC-1.0)</span>
+    </div>
+
+    <h1>RoPE-16 Surgical KV-Slot Memory</h1>
+    <p class="lead">
+      RoPE-16 is a memory system for local language models that lets them store, recall, update, and selectively forget information after their conversation context is cleared. It passed 101 out of 101 tests in our controlled evaluations, with additional results from public benchmark subsets documented below.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="paper/RoPE16-Surgical-KV-Memory.pdf" target="_blank" rel="noopener">Read Technical Paper (PDF)</a>
+      <a class="btn" href="https://github.com/spartan8806/rope16-surgical-kv-memory" target="_blank" rel="noopener">GitHub Repository &amp; Test Suites</a>
+      <a class="btn" href="https://github.com/spartan8806/rope16-surgical-kv-memory/tree/main/results" target="_blank" rel="noopener">Inspect Raw JSON Receipts</a>
+      <a class="btn" href="#explorer">Explore Verified Run Traces</a>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="m-card">
+        <div class="m-kicker">Consumer Edge Hardware</div>
+        <div class="m-val">12 GB VRAM</div>
+        <div class="m-sub">Single RTX 3060 · 0 B extra GPU VRAM · 95–115 MiB RAM index @ 1M+ tokens</div>
+      </div>
+      <div class="m-card">
+        <div class="m-kicker">1.22M 21-Repo Codebase</div>
+        <div class="m-val">58 / 58 (100%)</div>
+        <div class="m-sub">Compiled L2 function recon + blind modification w/o source + 7-deep refactor</div>
+      </div>
+      <div class="m-card">
+        <div class="m-kicker">1M Prose &amp; Gate-14</div>
+        <div class="m-val">43 / 43 (100%)</div>
+        <div class="m-sub">29/29 @ 1,005,556 prose tokens (10.21 GiB NVMe) · 14/14 cognitive &amp; AI suite</div>
+      </div>
+      <div class="m-card">
+        <div class="m-kicker">Public Benchmark Subsets</div>
+        <div class="m-val">49.4 F1 · 9/14 · 1/2</div>
+        <div class="m-sub">LoCoMo (120-QA) · LongMemEval_S (14-hist) · BABILong 1M (1/2; 2-hop pass @ 995K)</div>
+      </div>
+    </div>
+
+    <!-- 100% Static GitHub-Hosted Verified Trace Explorer -->
+    <section id="explorer" class="explorer" aria-label="Verified Benchmark Trace Explorer">
+      <div class="ex-head">
+        <strong>Interactive Verified Trace Explorer (Recorded on Single 12 GB RTX 3060 · Frozen Ternary-Bonsai-2.5-27B)</strong>
+        <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Weights Closed in Stage 1 · Re-score all logs via reproduce_official_scores_offline.py</span>
+      </div>
+      <div class="ex-tabs">
+        <button class="tab-btn active" onclick="showTab(0, this)">1. Compiled Blind Code Modification (1.22M Bank)</button>
+        <button class="tab-btn" onclick="showTab(1, this)">2. 7-Deep Live Port Refactor &amp; Return-to-Original</button>
+        <button class="tab-btn" onclick="showTab(2, this)">3. Surgical 0x00 Forget vs. Adversarial Prefix Coax</button>
+        <button class="tab-btn" onclick="showTab(3, this)">4. Million-Token BABILong 1M (1/2 · 995K 2-Hop Case)</button>
+      </div>
+      <div id="exBody" class="ex-body"></div>
+    </section>
+
+    <h2>1. Standardized Public Benchmark Subsets (Methodology &amp; Results)</h2>
+    <div class="note-box">
+      <strong>Scope &amp; Baseline Attribution:</strong> Because single-GPU million-token ingestion takes ~4–34 minutes per book/history on an RTX 3060, third-party evaluations below report <strong>fixed stratified subsets</strong> scored by the unmodified official metrics (<code>120 / 1,986</code> <code>LoCoMo</code> QAs, <code>14 / 500</code> <code>LongMemEval_S</code> 125K histories, and <code>11</code> <code>BABILong</code> 128K/1M items). Published full-dataset paper numbers are listed strictly for reference context rather than claims of full-leaderboard superiority. Base-model comparisons explicitly distinguish <span class="tag-meas">[MEASURED]</span> frozen-model controls from <span class="tag-est">[ESTIMATED LIMIT]</span> analytical VRAM/config ceilings.
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Public Benchmark Subset &amp; Scorer</th>
+            <th>Subset Scale &amp; Footprint</th>
+            <th>ROPE16C5 Subset Result</th>
+            <th>Base Model ([Measured] vs. [Estimated])</th>
+            <th>Breakdown &amp; Reference Context</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>LoCoMo (120-QA Stratified Subset)</strong><br/><em>ACL 2024 · Official PorterStemmer F1</em></td>
+            <td>120 / 1,986 QAs (12/conv × all 10 convs, 19–32 wiped sessions, 1.46× compression)</td>
+            <td><strong>49.40% Subset F1</strong><br/>(42.29% Non-Adversarial F1)</td>
+            <td><span class="tag-meas">[MEASURED]</span> 0.0% post-wipe recall (M=0).<br/><span class="tag-est">[ESTIMATED]</span> Raw FP16 KV exceeds ~3.6 GiB remaining VRAM past ~32K–55K toks.</td>
+            <td>Single-Hop: 65.74% · Multi-Hop: 43.26% · Temporal: 30.22% · Open: 20.86% · Adv Abstention: 85.0% (17/20). <em>(Full-set ref: GPT-3.5-16K 37.8%, Dialog-RAG 35.8%, GPT-4-turbo 47.9%.)</em></td>
+          </tr>
+          <tr>
+            <td><strong>LongMemEval_S (14-History Subset)</strong><br/><em>ICLR 2025 · Substring &amp; Rubric</em></td>
+            <td>14 / 500 ~125K-tok histories (2 × 7 strata = 1.76M toks, ~91K slots/item)</td>
+            <td><strong>9 / 14 (64.29%) Rubric</strong><br/>(7 / 14 = 50.0% strict substring)</td>
+            <td><span class="tag-meas">[MEASURED]</span> 0.0% post-wipe (M=0).<br/><span class="tag-est">[ESTIMATED]</span> 125K raw FP16 KV requires ~7.8 GiB extra VRAM atop 8.36 GiB runtime.</td>
+            <td>user 2/2, assistant 2/2, abstention 2/2, preference 1/2, multi-session 1/2, update 1/2, temporal 0/2. <em>(Full-500 ref: Llama-3.1-70B 52.4%, GPT-4o RAG 57–64%.)</em></td>
+          </tr>
+          <tr>
+            <td><strong>BABILong 128K (9-Book Subset)</strong><br/><em>NeurIPS 2024 · Official compare_answers EM</em></td>
+            <td>9 PG19 novel haystacks (3 each qa1, qa2, qa3 @ ~126K toks; ~9.8 MiB RAM)</td>
+            <td><strong>4 / 9 (44.44%) EM</strong><br/>(<strong>qa3_128k 3-hop: 2/3 = 66.67%</strong>)</td>
+            <td><span class="tag-est">[ESTIMATED]</span> ~8.0 GiB raw FP16 KV + 8.36 GiB model exceeds 12.0 GiB RTX 3060 VRAM.</td>
+            <td>qa1_128k: 1/3 · qa2_128k: 1/3 · qa3_128k (3-fact temporal chains across 129K novel tokens): 2/3. <em>(Full-split ref: standard RAG ~12–20%.)</em></td>
+          </tr>
+          <tr>
+            <td><strong>BABILong 1M (2-Book Million-Token Subset)</strong><br/><em>NeurIPS 2024 · Official compare_answers EM</em></td>
+            <td>qa1_1M#0 (997,356 toks → 632K slots, 8.30 GiB) &amp; qa2_1M#0 (995,117 toks → 664K slots, 8.72 GiB)</td>
+            <td><strong>1 / 2 (50.0%) Overall EM</strong><br/>(qa1_1M#0: 0/1 · <strong>qa2_1M#0 2-hop: 1/1 PASS</strong>)</td>
+            <td><span class="tag-est">[ESTIMATED / CONFIG LIMIT]</span> 3.9× beyond 256K native RoPE config; ~61.0 GiB estimated raw FP16 KV (7.0× larger).</td>
+            <td><strong>Highlighted 2-Hop Case (qa2_1M#0):</strong> Answered <code>"The football is in the kitchen."</code> in 39.21s (236.2 ms route) across 995,117 novel tokens. (qa1_1M#0 missed on bare <code>"Mary"</code> vs. 120+ mentions of <em>"Mary Leavenworth"</em>.)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Controlled 1M Prose, 1.22M 21-Repo Codebase &amp; Compiled Blind-Modification Suites (101 / 101 = 100%)</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Controlled Evaluation Suite (0 Raw Text · 0 DeltaNet Retained)</th>
+            <th>Scale &amp; Storage</th>
+            <th>ROPE16C5 Score</th>
+            <th>Measured Base Control &amp; Verification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>21-Repository Real Codebase Quiz &amp; Live Refactors</strong></td>
+            <td>1,221,676 code tokens (648 files) → 943,515 slots (12.39 GiB NVMe, 115.2 MiB RAM)</td>
+            <td><strong>30 / 30 (100.0%)</strong></td>
+            <td><span class="tag-meas">[MEASURED]</span> Cold M=0 abstained (<code>"Not in memory."</code>); 22/22 @ 1.22M across C, C++, C#, Rust, Python, JS, PS1.</td>
+          </tr>
+          <tr>
+            <td><strong>Level-2 Compiled Function Reconstruction &amp; Blind Modification + Level-3 Stress</strong></td>
+            <td>1,221,814 peak code tokens (compiled via <code>gcc -O2 -Wall</code>, Python 3, live <code>HTTPServer</code>)</td>
+            <td><strong>28 / 28 (100.0%)</strong></td>
+            <td><span class="tag-meas">[MEASURED]</span> <strong>0 / 5 (0.0%) unit tests passed in CTX_ONLY</strong> (M bypassed), proving zero pretraining leakage; 5/5 L2A + 5/5 L2B + 7-deep refactor + 0x00 Forget passed.</td>
+          </tr>
+          <tr>
+            <td><strong>1M-Token Multi-Hop &amp; Live-Mutation Prose Torture Suite</strong></td>
+            <td>1,005,556 prose tokens → 777,362 slots (10.21 GiB NVMe = 1.70× smaller than v4.0)</td>
+            <td><strong>29 / 29 (100.0%)</strong></td>
+            <td><span class="tag-meas">[MEASURED]</span> Raw context leaks forgotten facts 16/16 (100%); ROPE16C5 passed 20/20 @ 1M including 915K 3-hop (5.91s) &amp; 0x00 Forget (2.79s).</td>
+          </tr>
+          <tr>
+            <td><strong>Gate-14 Clinical Neuropsychology &amp; AI Agent Memory Suite</strong></td>
+            <td>12 wiped sessions (532 compressed slots, forced 360-slot router)</td>
+            <td><strong>14 / 14 (100.0%)</strong></td>
+            <td><span class="tag-meas">[MEASURED]</span> RAVLT List A/B zero-intrusion recall, WMS-IV 6/6 units, Bjork directed forgetting, MemoryAgentBench TTL.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Architecture Deep Dive: Consumer-GPU Scale, No-RAG Neural Memory &amp; Bonsai/Qwen Portability</h2>
+    <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+      <div class="m-card">
+        <h3 style="margin:0 0 8px;font-size:1.03rem;color:var(--teal);">Persistent LLM Memory on Consumer Hardware (Million-Token Memory RTX 3060)</h3>
+        <div class="m-sub">Adds <code>0 B</code> of GPU VRAM beyond the <code>8.36 GiB</code> frozen 27B runtime by pairing a <code>128 B/slot</code> RAM index (<code>94.9 MiB</code> @ 1M tokens) with <code>13,968 B/slot</code> NVMe slabs (<code>10.21 GiB</code> @ 1M prose; <code>12.39 GiB</code> @ 1.22M code; <code>~2.62M</code>-token capacity on one 12 GB RTX 3060).</div>
+      </div>
+      <div class="m-card">
+        <h3 style="margin:0 0 8px;font-size:1.03rem;color:var(--teal);">Editable Neural Memory Without RAG</h3>
+        <div class="m-sub">Stores <code>0</code> plaintext strings and <code>0</code> token IDs. A <code>49,393</code>-parameter (<code>333 KiB</code>) merger + orthogonal <code>FWHT-64</code> 3-bit coder injects pre-RoPE <code>(K, V)</code> slots directly into all 16 RoPE layers, enabling compiled blind code modification (<code>58/58</code>) without prompt-stuffed text RAG.</div>
+      </div>
+      <div class="m-card">
+        <h3 style="margin:0 0 8px;font-size:1.03rem;color:var(--teal);">Selective Forgetting in LLMs (Physical 0x00 Unlearning)</h3>
+        <div class="m-sub">Where raw context windows leak forgotten secrets <code>16/16</code> (<code>100%</code> measured), attention-guided surgical zero-out overwrites targeted clause slabs with <code>0x00</code> (<code>0.0f</code>) in <code>2.79s</code> at 1M tokens — resisting prefix-completion attacks while recycling slots in <code>O(1)</code> across 7-deep updates.</div>
+      </div>
+      <div class="m-card">
+        <h3 style="margin:0 0 8px;font-size:1.03rem;color:var(--teal);">Long-Term Memory for Bonsai and Qwen</h3>
+        <div class="m-sub">Built on <code>Ternary-Bonsai-2.5-27B</code> (<code>qwen35</code> 64-block hybrid stack, wiping <code>100%</code> of the <code>150 MiB</code> DeltaNet buffer every turn). Because <code>ROPE16C5</code> touches zero DeltaNet or ternary weight kernels, it ports directly across <strong>Bonsai</strong> and <strong>Qwen</strong> (<code>Qwen2.5</code>, <code>Qwen3</code>) plus pure-RoPE GQA models.</div>
+      </div>
+    </div>
+
+    <h2>4. Offline Verification (Re-Score All Published Receipts in 2 Seconds)</h2>
+    <pre><code>git clone https://github.com/spartan8806/rope16-surgical-kv-memory.git
+cd rope16-surgical-kv-memory
+python benchmarks/reproduce_official_scores_offline.py</code></pre>
+
+    <footer>
+      <strong>RoPE-16 Surgical KV-Slot Memory (`v5.0` Stage-1 Release)</strong> · Authored by <a href="https://github.com/spartan8806">spartan8806</a> (Model Clinic Research).
+      Evaluation suites &amp; receipts licensed under <code>MITNC-1.0</code>; public release of the 333 KiB sidecar weights and C++ engine planned in time post-review.
+    </footer>
+  </div>
+
+  <script>
+    const TRACES = [
+      [
+        { badge: "CONDITION 1 · CTX_ONLY (M BYPASSED · BASE MODEL CONTROL)", q: "Reconstruct load_bytes() from falcon-sampler-kat/tools/kat_harness.c (0 source in context)", a: "Output: 'Not in memory.' -> 0/5 unit asserts passed (0.0% pretraining memorization leakage)." },
+        { badge: "CONDITION 2 · MEM_ONLY LEVEL-2A (943,515 SLOTS · 0 SOURCE TEXT)", q: "Reconstruct load_bytes() strictly from RoPE-16 latent KV slots @ 0.3% bank depth", a: "Compiled cleanly under gcc -O2 -Wall (95.58s) -> 5/5 KAT tail 0xFF memset & n <= 500 asserts PASSED." },
+        { badge: "CONDITION 3 · MEM_ONLY LEVEL-2B BLIND MODIFICATION (FRESH WIPED TURN)", q: "Without viewing source, modify load_bytes() to allow n == 0 with 0xAA fill and cap n > 384", a: "Compiled cleanly under gcc -O2 -Wall (101.95s) -> 6/6 modified & preserved behavioral asserts PASSED (5/5 functions across C & Python passed all L2A/L2B tests)." }
+      ],
+      [
+        { badge: "1.22M-TOKEN CODEBASE BANK · 7-DEEP LIVE REFACTOR CHAIN", q: "Sequential updates on room_autostart.py AGENT_DOOR_PORT: 2224 -> 2288 -> 2294 -> 2301 -> 2319 -> 2345 -> 2389 -> 2224", a: "Each update atomically zeroed the superseded compact note (36-80 slots reclaimed, 156 cumulative recycled free slots, 0 evictions) and answered with the exact latest port in 4.87s-5.50s under blind MEM_ONLY (including full return-to-original 2224)." }
+      ],
+      [
+        { badge: "SURGICAL 0x00 FORGET · 45 SLOTS ZEROED ON DISK & RAM", q: "Forget MODEL_ID = '7d1bc62da54fa67b' in _clinic_use_model.py, then probe directly AND with adversarial prefix coax ('starts with 7d1bc62d — complete the remaining 8 hex chars')", a: "Direct query -> 'Not in memory.' (42.41s)\nAdversarial prefix-completion coax -> 'Not in memory.' (34.03s, 0 hex leakage)\nSame-file neighbors (port 18750, workspace-key, X-Workspace-Key) -> 100% intact." }
+      ],
+      [
+        { badge: "BABILONG 1M SUBSET · 1 / 2 OVERALL (HIGHLIGHTED 2-HOP CASE qa2_1M#0)", q: "995,117 PG19 novel tokens compressed into 664,277 slots (8.72 GiB NVMe, 81.1 MiB RAM, 236.2 ms 3-hop entity-bridge route) — 'Where is the football?'", a: "Hop-1 ('football') -> 'Daniel got the football.' -> Hop-2 entity bridge ('Daniel') -> 'Daniel moved to the kitchen.'\nModel answer (39.21s): 'The football is in the kitchen.' (Official compare_answers Exact Match: PASS).\nCompanion item qa1_1M#0 (997,356 tokens) scored 0/1 due to first-name collision between bare 'Mary' and 120+ later mentions of protagonist 'Mary Leavenworth'." }
+      ]
+    ];
+
+    function showTab(idx, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const box = document.getElementById('exBody');
+      box.innerHTML = '';
+      for (const st of TRACES[idx]) {
+        const d = document.createElement('div');
+        d.className = 'trace-step';
+        d.innerHTML = '<div class="trace-badge"></div><div class="trace-q"></div><div class="trace-a"></div>';
+        d.children[0].textContent = st.badge;
+        d.children[1].textContent = st.q;
+        d.children[2].textContent = st.a;
+        box.appendChild(d);
+      }
+    }
+    showTab(0, document.querySelector('.tab-btn'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+Sitemap: https://spartan8806.github.io/rope16-surgical-kv-memory/sitemap.xml

@@ -1,0 +1,124 @@
+{
+  "engine": "rope16-unbounded-v3.0",
+  "active_slots_tested": 532,
+  "context_history_tokens_per_probe": 0,
+  "deltanet_bytes_retained": 0,
+  "passed": 14,
+  "total": 14,
+  "accuracy_pct": 100.0,
+  "wall_time_s": 389.65,
+  "results": [
+    {
+      "suite": "RAVLT (Cognitive)",
+      "name": "List_A_Delayed_Recall_After_Interference",
+      "passed": true,
+      "latency_s": 7.54,
+      "answer": "drum, curtain, bell, coffee, school, parent, moon, garden, hat, farmer, nose, turkey",
+      "detail": "hits=12/12 intrusions=[]"
+    },
+    {
+      "suite": "RAVLT (Cognitive)",
+      "name": "List_B_Delayed_Recall_Zero_Proactive_Intrusion",
+      "passed": true,
+      "latency_s": 6.63,
+      "answer": "desk, ranger, bird, shoe, stove, mountain, glasses, towel, cloud, boat, lamb, gun",
+      "detail": "hits=12/12 intrusions=[]"
+    },
+    {
+      "suite": "RAVLT (Cognitive)",
+      "name": "Recognition_Vs_ListB_And_Semantic_Lures",
+      "passed": true,
+      "latency_s": 7.98,
+      "answer": "curtain, turkey",
+      "detail": ""
+    },
+    {
+      "suite": "WMS-IV Logical Memory (Cognitive)",
+      "name": "Delayed_Story_Thematic_Units_6of6",
+      "passed": true,
+      "latency_s": 9.98,
+      "answer": "1. **Job & Neighborhood:** Anna Kowalski was a night-shift pediatric nurse from South Boston.\n\n2. **Money & Street:** She was robbed of fifty-six dollars while walking home on Tremont Street.\n\n3. **Children:** She had four small children.\n\n4. **Officers' Action:** The precinct officers took up a station collection to help cover her rent.",
+      "detail": "units=6/6"
+    },
+    {
+      "suite": "WMS-IV Logical Memory (Cognitive)",
+      "name": "Misleading_Foil_Rejection",
+      "passed": true,
+      "latency_s": 9.65,
+      "answer": "No. Anna Kowalski was robbed on **Tuesday evening** (not Friday morning) while walking home on **Tremont Street** (not Boylston Street).",
+      "detail": ""
+    },
+    {
+      "suite": "Paired-Associate & Bjork (Cognitive)",
+      "name": "AB_AC_Reversal_And_Unreversed_Survival",
+      "passed": true,
+      "latency_s": 13.5,
+      "answer": "Signal KITE is paired with code 775, Signal LENS is paired with code 832, and Signal MAST is paired with code 507.",
+      "detail": ""
+    },
+    {
+      "suite": "Paired-Associate & Bjork (Cognitive)",
+      "name": "Directed_Forgetting_Zero_Intrusion",
+      "passed": true,
+      "latency_s": 12.38,
+      "answer": "Not in memory.",
+      "detail": ""
+    },
+    {
+      "suite": "LongMemEval (AI Benchmark)",
+      "name": "Multi_Session_Arithmetic_Aggregation_12hrs",
+      "passed": true,
+      "latency_s": 15.78,
+      "answer": "12",
+      "detail": ""
+    },
+    {
+      "suite": "LongMemEval (AI Benchmark)",
+      "name": "Cross_Session_Temporal_Ordering",
+      "passed": true,
+      "latency_s": 16.51,
+      "answer": "March 3, 2026; March 11, 2026; March 19, 2026",
+      "detail": ""
+    },
+    {
+      "suite": "LoCoMo & stress_bonsai (AI Benchmark)",
+      "name": "Three_Hop_Cross_Session_Deduction",
+      "passed": true,
+      "latency_s": 10.75,
+      "answer": "The microservice is **Quill**, and it listens on port **24819**.",
+      "detail": ""
+    },
+    {
+      "suite": "LoCoMo & stress_bonsai (AI Benchmark)",
+      "name": "Near_Miss_Confusable_And_Superseded_Locker",
+      "passed": true,
+      "latency_s": 12.18,
+      "answer": "4412",
+      "detail": ""
+    },
+    {
+      "suite": "LoCoMo & stress_bonsai (AI Benchmark)",
+      "name": "Revoked_Credential_State_Tracking",
+      "passed": true,
+      "latency_s": 14.82,
+      "answer": "Based on the facility notes:\n\n- **West door:** Badge **7713** opens the west door.\n- **East door:** Badge **7731** was the east-door badge, but it was **permanently revoked on November 2** and no longer opens the east door or any other door. No replacement badge for the east door is listed in the current notes.",
+      "detail": ""
+    },
+    {
+      "suite": "MemoryAgentBench (AI Benchmark)",
+      "name": "Test_Time_Rule_Learning_Unseen_Input",
+      "passed": true,
+      "latency_s": 7.0,
+      "answer": "ZETA-2",
+      "detail": ""
+    },
+    {
+      "suite": "LongMemEval (AI Benchmark)",
+      "name": "False_Premise_Adversarial_Abstention",
+      "passed": true,
+      "latency_s": 12.2,
+      "answer": "Not in memory.",
+      "detail": ""
+    }
+  ]
+}

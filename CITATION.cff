@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you reference this architecture, empirical study, or benchmark evaluation suite, please cite it as below."
+type: software
+title: "RoPE-16 Surgical KV-Slot Memory: Editable Million-Token (1M–1.22M+) Latent Memory Inside Frozen 27B Hybrid DeltaNet–Attention Models"
+abstract: >-
+  Mechanistic architecture and evaluation suite for editable million-token non-textual latent memory
+  inside frozen 27B hybrid Gated-DeltaNet / RoPE-Attention language models (Ternary-Bonsai-2.5-27B)
+  on a single 12 GB consumer GPU. Discards 100% of the 150 MiB DeltaNet recurrent buffer across turns
+  while injecting FWHT-64 3-bit quantized, neurally merged pre-RoPE KV slots across all 16 native RoPE
+  layers with physical 0x00 surgical forgetting and O(1) slot reclamation.
+authors:
+  - alias: "spartan8806"
+    name: "spartan8806 (Model Clinic Research)"
+date-released: "2026-12-26"
+version: "5.0.0-preview"
+license: "LicenseRef-MITNC-1.0-Stage1-Preview"
+url: "https://spartan8806.github.io/rope16-surgical-kv-memory/"
+repository-code: "https://github.com/spartan8806/rope16-surgical-kv-memory"
+keywords:
+  - "persistent-llm-memory-on-consumer-hardware"
+  - "million-token-memory-rtx-3060"
+  - "editable-neural-memory-without-rag"
+  - "selective-forgetting-in-llms"
+  - "long-term-memory-for-bonsai-and-qwen"
+  - "kv-cache-compression"
+  - "ternary-llm"
+  - "bonsai-27b"
+  - "qwen3"
+  - "deltanet"
+  - "locomo"
+  - "longmemeval"
+  - "babilong"

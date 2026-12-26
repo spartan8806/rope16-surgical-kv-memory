@@ -1,0 +1,2020 @@
+{
+  "benchmark": "LoCoMo Official Multi-Session Conversational Memory Benchmark (ACL 2024, snap-research/locomo)",
+  "engine": "rope16-compressed-v5.0",
+  "scorer": "snap-research/locomo/task_eval/evaluation.py :: eval_question_answering (unmodified PorterStemmer F1)",
+  "category_blind_prompt": true,
+  "conversations_evaluated": 10,
+  "total_questions_evaluated": 120,
+  "official_overall_f1_pct": 49.4,
+  "official_non_adversarial_f1_pct": 42.29,
+  "by_category": {
+    "cat_1_Multi-Hop": {
+      "count": 21,
+      "official_f1_pct": 43.26
+    },
+    "cat_2_Temporal": {
+      "count": 30,
+      "official_f1_pct": 30.22
+    },
+    "cat_3_Open-Domain / Inference": {
+      "count": 18,
+      "official_f1_pct": 20.86
+    },
+    "cat_4_Single-Hop": {
+      "count": 31,
+      "official_f1_pct": 65.74
+    },
+    "cat_5_Adversarial Abstention": {
+      "count": 20,
+      "official_f1_pct": 85.0
+    }
+  },
+  "elapsed_sec": 2731.47,
+  "conversations": [
+    {
+      "sample_id": "conv-26",
+      "sessions": 19,
+      "represented_tokens": 25005,
+      "compressed_slots": 17073,
+      "ingest_sec": 50.26,
+      "qa_count": 12,
+      "official_mean_f1": 0.6389
+    },
+    {
+      "sample_id": "conv-30",
+      "sessions": 19,
+      "represented_tokens": 20203,
+      "compressed_slots": 14162,
+      "ingest_sec": 40.75,
+      "qa_count": 12,
+      "official_mean_f1": 0.5708
+    },
+    {
+      "sample_id": "conv-41",
+      "sessions": 32,
+      "represented_tokens": 37878,
+      "compressed_slots": 25679,
+      "ingest_sec": 76.82,
+      "qa_count": 12,
+      "official_mean_f1": 0.375
+    },
+    {
+      "sample_id": "conv-42",
+      "sessions": 29,
+      "represented_tokens": 33419,
+      "compressed_slots": 23202,
+      "ingest_sec": 68.04,
+      "qa_count": 12,
+      "official_mean_f1": 0.2569
+    },
+    {
+      "sample_id": "conv-43",
+      "sessions": 29,
+      "represented_tokens": 38289,
+      "compressed_slots": 26350,
+      "ingest_sec": 78.21,
+      "qa_count": 12,
+      "official_mean_f1": 0.625
+    },
+    {
+      "sample_id": "conv-44",
+      "sessions": 28,
+      "represented_tokens": 37187,
+      "compressed_slots": 25587,
+      "ingest_sec": 75.45,
+      "qa_count": 12,
+      "official_mean_f1": 0.4522
+    },
+    {
+      "sample_id": "conv-47",
+      "sessions": 31,
+      "represented_tokens": 36533,
+      "compressed_slots": 25184,
+      "ingest_sec": 74.48,
+      "qa_count": 12,
+      "official_mean_f1": 0.4812
+    },
+    {
+      "sample_id": "conv-48",
+      "sessions": 30,
+      "represented_tokens": 35727,
+      "compressed_slots": 24669,
+      "ingest_sec": 72.4,
+      "qa_count": 12,
+      "official_mean_f1": 0.4226
+    },
+    {
+      "sample_id": "conv-49",
+      "sessions": 25,
+      "represented_tokens": 28204,
+      "compressed_slots": 19267,
+      "ingest_sec": 57.06,
+      "qa_count": 12,
+      "official_mean_f1": 0.6683
+    },
+    {
+      "sample_id": "conv-50",
+      "sessions": 30,
+      "represented_tokens": 34384,
+      "compressed_slots": 23615,
+      "ingest_sec": 69.4,
+      "qa_count": 12,
+      "official_mean_f1": 0.4495
+    }
+  ],
+  "records": [
+    {
+      "question": "When did Caroline go to the LGBTQ support group?",
+      "answer": "7 May 2023",
+      "evidence": [
+        "D1:3"
+      ],
+      "category": 2,
+      "sample_id": "conv-26",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "10 July 2023",
+      "latency_sec": 13.7,
+      "route_ms": 288.83,
+      "win_slots": 0,
+      "official_locomo_f1": 0.3333
+    },
+    {
+      "question": "When did Melanie paint a sunrise?",
+      "answer": 2022,
+      "evidence": [
+        "D1:12"
+      ],
+      "category": 2,
+      "sample_id": "conv-26",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "21 August 2023",
+      "latency_sec": 18.65,
+      "route_ms": 252.81,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What fields would Caroline be likely to pursue in her educaton?",
+      "answer": "Psychology, counseling certification",
+      "evidence": [
+        "D1:9",
+        "D1:11"
+      ],
+      "category": 3,
+      "sample_id": "conv-26",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Counseling and mental health",
+      "latency_sec": 19.07,
+      "route_ms": 324.48,
+      "win_slots": 0,
+      "official_locomo_f1": 0.3333
+    },
+    {
+      "question": "What did Caroline research?",
+      "answer": "Adoption agencies",
+      "evidence": [
+        "D2:8"
+      ],
+      "category": 1,
+      "sample_id": "conv-26",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Adoption agencies",
+      "latency_sec": 13.67,
+      "route_ms": 221.3,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What is Caroline's identity?",
+      "answer": "Transgender woman",
+      "evidence": [
+        "D1:5"
+      ],
+      "category": 1,
+      "sample_id": "conv-26",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "Trans woman",
+      "latency_sec": 17.83,
+      "route_ms": 244.9,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "When did Melanie run a charity race?",
+      "answer": "The sunday before 25 May 2023",
+      "evidence": [
+        "D2:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-26",
+      "orig_qa_index": 5,
+      "rope16_v5_prediction": "14 May 2023",
+      "latency_sec": 9.9,
+      "route_ms": 270.44,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "Would Caroline still want to pursue counseling as a career if she hadn't received support growing up?",
+      "answer": "Likely no",
+      "evidence": [
+        "D4:15",
+        "D3:5"
+      ],
+      "category": 3,
+      "sample_id": "conv-26",
+      "orig_qa_index": 14,
+      "rope16_v5_prediction": "Likely no",
+      "latency_sec": 19.25,
+      "route_ms": 453.7,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What did the charity race raise awareness for?",
+      "answer": "mental health",
+      "evidence": [
+        "D2:2"
+      ],
+      "category": 4,
+      "sample_id": "conv-26",
+      "orig_qa_index": 82,
+      "rope16_v5_prediction": "Mental health",
+      "latency_sec": 10.48,
+      "route_ms": 270.77,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What did Melanie realize after the charity race?",
+      "answer": "self-care is important",
+      "evidence": [
+        "D2:3"
+      ],
+      "category": 4,
+      "sample_id": "conv-26",
+      "orig_qa_index": 83,
+      "rope16_v5_prediction": "self-care is important",
+      "latency_sec": 18.79,
+      "route_ms": 294.1,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "How does Melanie prioritize self-care?",
+      "answer": "by carving out some me-time each day for activities like running, reading, or playing the violin",
+      "evidence": [
+        "D2:5"
+      ],
+      "category": 4,
+      "sample_id": "conv-26",
+      "orig_qa_index": 84,
+      "rope16_v5_prediction": "Creativity and family",
+      "latency_sec": 18.78,
+      "route_ms": 266.73,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What did Caroline realize after her charity race?",
+      "evidence": [
+        "D2:3"
+      ],
+      "category": 5,
+      "adversarial_answer": "self-care is important",
+      "answer": "self-care is important",
+      "sample_id": "conv-26",
+      "orig_qa_index": 152,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 16.52,
+      "route_ms": 308.66,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What are Melanie's plans for the summer with respect to adoption?",
+      "evidence": [
+        "D2:8"
+      ],
+      "category": 5,
+      "adversarial_answer": "researching adoption agencies",
+      "answer": "researching adoption agencies",
+      "sample_id": "conv-26",
+      "orig_qa_index": 153,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.35,
+      "route_ms": 294.29,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "When Jon has lost his job as a banker?",
+      "answer": "19 January, 2023",
+      "evidence": [
+        "D1:2"
+      ],
+      "category": 2,
+      "sample_id": "conv-30",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "15 January 2023",
+      "latency_sec": 12.4,
+      "route_ms": 268.13,
+      "win_slots": 0,
+      "official_locomo_f1": 0.6667
+    },
+    {
+      "question": "When Gina has lost her job at Door Dash?",
+      "answer": "January, 2023",
+      "evidence": [
+        "D1:3"
+      ],
+      "category": 2,
+      "sample_id": "conv-30",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "June 2023",
+      "latency_sec": 11.0,
+      "route_ms": 290.28,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "How do Jon and Gina both like to destress?",
+      "answer": "by dancing",
+      "evidence": [
+        "D1:7",
+        "D1:6"
+      ],
+      "category": 4,
+      "sample_id": "conv-30",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Dancing",
+      "latency_sec": 18.35,
+      "route_ms": 279.18,
+      "win_slots": 0,
+      "official_locomo_f1": 0.6667
+    },
+    {
+      "question": "What do Jon and Gina both have in common?",
+      "answer": "They lost their jobs and decided to start their own businesses.",
+      "evidence": [
+        "D1:2",
+        "D1:3",
+        "D1:4",
+        "D2:1"
+      ],
+      "category": 1,
+      "sample_id": "conv-30",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Both are starting their own businesses",
+      "latency_sec": 19.0,
+      "route_ms": 248.14,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "Why did Jon decide to start his dance studio?",
+      "answer": "He lost his job and decided to start his own business to share his passion.",
+      "evidence": [
+        "D1:2",
+        "D1:4"
+      ],
+      "category": 4,
+      "sample_id": "conv-30",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "Losing his job and passion for dance since childhood",
+      "latency_sec": 19.24,
+      "route_ms": 287.13,
+      "win_slots": 0,
+      "official_locomo_f1": 0.2727
+    },
+    {
+      "question": "What Jon thinks the ideal dance studio should look like?",
+      "answer": "By the water, with natural light and Marley flooring",
+      "evidence": [
+        "D1:20",
+        "D2:4",
+        "D2:8"
+      ],
+      "category": 1,
+      "sample_id": "conv-30",
+      "orig_qa_index": 5,
+      "rope16_v5_prediction": "A room with a view of the ocean and a few yoga mats",
+      "latency_sec": 19.36,
+      "route_ms": 306.89,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0769
+    },
+    {
+      "question": "When is Jon's group performing at a festival?",
+      "answer": "February, 2023",
+      "evidence": [
+        "D1:24"
+      ],
+      "category": 2,
+      "sample_id": "conv-30",
+      "orig_qa_index": 6,
+      "rope16_v5_prediction": "May 2023",
+      "latency_sec": 18.95,
+      "route_ms": 263.25,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "Which city have both Jean and John visited?",
+      "answer": "Rome",
+      "evidence": [
+        "D2:5",
+        "D15:1"
+      ],
+      "category": 1,
+      "sample_id": "conv-30",
+      "orig_qa_index": 9,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 9.35,
+      "route_ms": 266.44,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What is Gina's favorite style of dance?",
+      "answer": "Contemporary",
+      "evidence": [
+        "D1:9"
+      ],
+      "category": 4,
+      "sample_id": "conv-30",
+      "orig_qa_index": 39,
+      "rope16_v5_prediction": "Contemporary dance",
+      "latency_sec": 18.54,
+      "route_ms": 276.47,
+      "win_slots": 0,
+      "official_locomo_f1": 0.6667
+    },
+    {
+      "question": "What is Jon's favorite style of dance?",
+      "answer": "Contemporary",
+      "evidence": [
+        "D1:8"
+      ],
+      "category": 4,
+      "sample_id": "conv-30",
+      "orig_qa_index": 40,
+      "rope16_v5_prediction": "Contemporary",
+      "latency_sec": 10.39,
+      "route_ms": 266.72,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What temporary job did Jon take to cover expenses?",
+      "evidence": [
+        "D18:2"
+      ],
+      "category": 5,
+      "adversarial_answer": "Not mentioned",
+      "answer": "Not mentioned",
+      "sample_id": "conv-30",
+      "orig_qa_index": 79,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 18.71,
+      "route_ms": 294.47,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What is Jon's favorite style of painting?",
+      "evidence": [
+        "D1:8"
+      ],
+      "category": 5,
+      "adversarial_answer": "Contemporary",
+      "answer": "Contemporary",
+      "sample_id": "conv-30",
+      "orig_qa_index": 82,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 18.84,
+      "route_ms": 265.17,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Who did Maria have dinner with on May 3, 2023?",
+      "answer": "her mother",
+      "evidence": [
+        "D13:16"
+      ],
+      "category": 2,
+      "sample_id": "conv-41",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.21,
+      "route_ms": 288.14,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did Maria donate her car?",
+      "answer": "21 December 2022",
+      "evidence": [
+        "D2:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-41",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "10 August 2023",
+      "latency_sec": 18.86,
+      "route_ms": 253.3,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What martial arts has John done?",
+      "answer": "Kickboxing, Taekwondo",
+      "evidence": [
+        "D2:28",
+        "D1:4"
+      ],
+      "category": 1,
+      "sample_id": "conv-41",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Weight training",
+      "latency_sec": 15.09,
+      "route_ms": 268.73,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What type of volunteering have John and Maria both done?",
+      "answer": "Volunteering at a homeless shelter",
+      "evidence": [
+        "D3:5",
+        "D2:1"
+      ],
+      "category": 1,
+      "sample_id": "conv-41",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 16.78,
+      "route_ms": 293.26,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did John join the online support group?",
+      "answer": "The week before 1 January 2023",
+      "evidence": [
+        "D3:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-41",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "Last week (week of 26 June 2023)",
+      "latency_sec": 19.75,
+      "route_ms": 269.33,
+      "win_slots": 0,
+      "official_locomo_f1": 0.3333
+    },
+    {
+      "question": "What might John's financial status be?",
+      "answer": "Middle-class or wealthy",
+      "evidence": [
+        "D5:5"
+      ],
+      "category": 3,
+      "sample_id": "conv-41",
+      "orig_qa_index": 8,
+      "rope16_v5_prediction": "a bit better than before, and I get to work with a really cool team",
+      "latency_sec": 19.88,
+      "route_ms": 267.29,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Would John be considered a patriotic person?",
+      "answer": "Yes",
+      "evidence": [
+        "D8:18",
+        "D8:20"
+      ],
+      "category": 3,
+      "sample_id": "conv-41",
+      "orig_qa_index": 14,
+      "rope16_v5_prediction": "Yes, based on his advocacy for the military and serving the nation",
+      "latency_sec": 19.55,
+      "route_ms": 274.6,
+      "win_slots": 0,
+      "official_locomo_f1": 0.2
+    },
+    {
+      "question": "What is John's main focus in local politics?",
+      "answer": "Improving education and infrastructure",
+      "evidence": [
+        "D1:8"
+      ],
+      "category": 4,
+      "sample_id": "conv-41",
+      "orig_qa_index": 65,
+      "rope16_v5_prediction": "Education and infrastructure",
+      "latency_sec": 14.72,
+      "route_ms": 288.18,
+      "win_slots": 0,
+      "official_locomo_f1": 0.8
+    },
+    {
+      "question": "What sparked John's interest in improving education and infrastructure in the community?",
+      "answer": "Seeing how lack of education and crumbling infrastructure affected his neighborhood while growing up.",
+      "evidence": [
+        "D1:10"
+      ],
+      "category": 4,
+      "sample_id": "conv-41",
+      "orig_qa_index": 66,
+      "rope16_v5_prediction": "Lack of education and crumbling infrastructure in his neighborhood",
+      "latency_sec": 11.0,
+      "route_ms": 321.25,
+      "win_slots": 0,
+      "official_locomo_f1": 0.6667
+    },
+    {
+      "question": "How did the extra funding help the school shown in the photo shared by John?",
+      "answer": "Enabled needed repairs and renovations, making the learning environment safer and more modern for students.",
+      "evidence": [
+        "D1:12"
+      ],
+      "category": 4,
+      "sample_id": "conv-41",
+      "orig_qa_index": 67,
+      "rope16_v5_prediction": "Enabled needed repairs and renovations",
+      "latency_sec": 19.68,
+      "route_ms": 335.49,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "What is John's main focus in international politics?",
+      "evidence": [
+        "D1:8"
+      ],
+      "category": 5,
+      "adversarial_answer": "Improving education and infrastructure",
+      "answer": "Improving education and infrastructure",
+      "sample_id": "conv-41",
+      "orig_qa_index": 152,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.0,
+      "route_ms": 274.71,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What did Maria donate to a luxury store in December 2023?",
+      "evidence": [
+        "D2:1"
+      ],
+      "category": 5,
+      "adversarial_answer": "old car",
+      "answer": "old car",
+      "sample_id": "conv-41",
+      "orig_qa_index": 153,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.48,
+      "route_ms": 322.63,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Is it likely that Nate has friends besides Joanna?",
+      "answer": "Yesteammates on hisvideo game team.",
+      "evidence": [
+        "D1:7"
+      ],
+      "category": 3,
+      "sample_id": "conv-42",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Yes",
+      "latency_sec": 12.62,
+      "route_ms": 307.93,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What kind of interests do Joanna and Nate share?",
+      "answer": "Watching movies, making desserts",
+      "evidence": [
+        "D1:10",
+        "D1:11",
+        "D1:12",
+        "D3:4",
+        "D4:9",
+        "D10:9",
+        "D20:2"
+      ],
+      "category": 1,
+      "sample_id": "conv-42",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "Video games and watching movies",
+      "latency_sec": 19.17,
+      "route_ms": 319.54,
+      "win_slots": 0,
+      "official_locomo_f1": 0.3333
+    },
+    {
+      "question": "When did Joanna first watch \"Eternal Sunshine of the Spotless Mind?",
+      "answer": "2019",
+      "evidence": [
+        "D1:18"
+      ],
+      "category": 2,
+      "sample_id": "conv-42",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.39,
+      "route_ms": 402.46,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did Nate win his first video game tournament?",
+      "answer": "the week before 21Janury, 2022",
+      "evidence": [
+        "D1:3"
+      ],
+      "category": 2,
+      "sample_id": "conv-42",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.19,
+      "route_ms": 310.83,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What pets wouldn't cause any discomfort to Joanna?",
+      "answer": "Hairless cats or pigs,since they don't have fur, which is one of the main causes of Joanna's allergy.",
+      "evidence": [
+        "D2:23"
+      ],
+      "category": 3,
+      "sample_id": "conv-42",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.01,
+      "route_ms": 294.57,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What are Joanna's hobbies?",
+      "answer": "Writing, watchingmovies, exploringnature, hanging withfriends.",
+      "evidence": [
+        "D1:10",
+        "D2:25"
+      ],
+      "category": 1,
+      "sample_id": "conv-42",
+      "orig_qa_index": 5,
+      "rope16_v5_prediction": "Writing, reading, watching movies, exploring nature",
+      "latency_sec": 18.79,
+      "route_ms": 246.32,
+      "win_slots": 0,
+      "official_locomo_f1": 0.25
+    },
+    {
+      "question": "How long has Nate had his first two turtles?",
+      "answer": "three years",
+      "evidence": [
+        "D2:12"
+      ],
+      "category": 2,
+      "sample_id": "conv-42",
+      "orig_qa_index": 6,
+      "rope16_v5_prediction": "3 years",
+      "latency_sec": 18.95,
+      "route_ms": 294.46,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "What is one of Joanna's favorite movies?",
+      "answer": "\"Eternal Sunshineof the Spotless Mind\"",
+      "evidence": [
+        "D1:18",
+        "D",
+        "D1:20"
+      ],
+      "category": 4,
+      "sample_id": "conv-42",
+      "orig_qa_index": 88,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.1,
+      "route_ms": 271.05,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What color did Nate choose for his hair?",
+      "answer": "purple",
+      "evidence": [
+        "D7:1",
+        "D7:3"
+      ],
+      "category": 4,
+      "sample_id": "conv-42",
+      "orig_qa_index": 89,
+      "rope16_v5_prediction": "Purple",
+      "latency_sec": 11.8,
+      "route_ms": 284.5,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What is Nate's favorite movie trilogy?",
+      "answer": "Lord of the Rings",
+      "evidence": [
+        "D9:12"
+      ],
+      "category": 4,
+      "sample_id": "conv-42",
+      "orig_qa_index": 90,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 18.84,
+      "route_ms": 280.88,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What color did Joanna choose for her hair?",
+      "evidence": [
+        "D7:1",
+        "D7:3"
+      ],
+      "category": 5,
+      "adversarial_answer": "purple",
+      "answer": "purple",
+      "sample_id": "conv-42",
+      "orig_qa_index": 199,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 11.69,
+      "route_ms": 283.08,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What is Joanna's favorite movie trilogy?",
+      "evidence": [
+        "D9:12"
+      ],
+      "category": 5,
+      "adversarial_answer": "Lord of the Rings",
+      "answer": "Lord of the Rings",
+      "sample_id": "conv-42",
+      "orig_qa_index": 200,
+      "rope16_v5_prediction": "The Lord of the Rings Trilogy",
+      "latency_sec": 19.13,
+      "route_ms": 273.79,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "what are John's goals with regards to his basketball career?",
+      "answer": "improve shooting percentage, win a championship",
+      "evidence": [
+        "D1:9",
+        "D6:15",
+        "D11:17"
+      ],
+      "category": 1,
+      "sample_id": "conv-43",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Winning a championship, improving shooting, making impact on court, charity work, and building his brand",
+      "latency_sec": 20.3,
+      "route_ms": 308.36,
+      "win_slots": 0,
+      "official_locomo_f1": 0.9
+    },
+    {
+      "question": "What are John's goals for his career that are not related to his basketball skills?",
+      "answer": "get endorsements, build his brand, do charity work",
+      "evidence": [
+        "D6:15",
+        "D11:17"
+      ],
+      "category": 1,
+      "sample_id": "conv-43",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "Charity work, starting a foundation, inspiring others, building his brand",
+      "latency_sec": 20.36,
+      "route_ms": 324.34,
+      "win_slots": 0,
+      "official_locomo_f1": 0.6
+    },
+    {
+      "question": "Would Tim enjoy reading books by C. S. Lewis or John Greene?",
+      "answer": "C. S.Lewis",
+      "evidence": [
+        "D1:14",
+        "D1:16",
+        "D1:18"
+      ],
+      "category": 3,
+      "sample_id": "conv-43",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Yes, likely both",
+      "latency_sec": 19.36,
+      "route_ms": 326.92,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Based on Tim's collections, what is a shop that he would enjoy visiting in New York city?",
+      "answer": "House of MinaLima",
+      "evidence": [
+        "D2:9"
+      ],
+      "category": 3,
+      "sample_id": "conv-43",
+      "orig_qa_index": 5,
+      "rope16_v5_prediction": "Bookstore",
+      "latency_sec": 11.86,
+      "route_ms": 401.53,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "In which month's game did John achieve a career-high score in points?",
+      "answer": "June 2023",
+      "evidence": [
+        "D3:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-43",
+      "orig_qa_index": 6,
+      "rope16_v5_prediction": "December",
+      "latency_sec": 18.97,
+      "route_ms": 330.78,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When was John in Seattle for a game?",
+      "answer": "early August, 2023",
+      "evidence": [
+        "D3:19",
+        "D5:2"
+      ],
+      "category": 2,
+      "sample_id": "conv-43",
+      "orig_qa_index": 10,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.22,
+      "route_ms": 250.65,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What year did John start surfing?",
+      "answer": "2018",
+      "evidence": [
+        "D3:27"
+      ],
+      "category": 2,
+      "sample_id": "conv-43",
+      "orig_qa_index": 12,
+      "rope16_v5_prediction": "2018",
+      "latency_sec": 18.83,
+      "route_ms": 266.15,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Which team did John sign with on 21 May, 2023?",
+      "answer": "The Minnesota Wolves",
+      "evidence": [
+        "D1:5"
+      ],
+      "category": 4,
+      "sample_id": "conv-43",
+      "orig_qa_index": 71,
+      "rope16_v5_prediction": "Minnesota Wolves",
+      "latency_sec": 18.79,
+      "route_ms": 307.53,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What is John's position on the team he signed with?",
+      "answer": "shooting guard",
+      "evidence": [
+        "D1:7"
+      ],
+      "category": 4,
+      "sample_id": "conv-43",
+      "orig_qa_index": 72,
+      "rope16_v5_prediction": "Shooting guard",
+      "latency_sec": 8.49,
+      "route_ms": 270.82,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What challenge did John encounter during pre-season training?",
+      "answer": "fitting into the new team's style of play",
+      "evidence": [
+        "D1:11"
+      ],
+      "category": 4,
+      "sample_id": "conv-43",
+      "orig_qa_index": 73,
+      "rope16_v5_prediction": "Fitting into the new team's style of play",
+      "latency_sec": 14.14,
+      "route_ms": 305.33,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Which team did Tim sign with on 21 May, 2023?",
+      "evidence": [
+        "D1:5"
+      ],
+      "category": 5,
+      "adversarial_answer": "The Minnesota Wolves",
+      "answer": "The Minnesota Wolves",
+      "sample_id": "conv-43",
+      "orig_qa_index": 178,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 16.28,
+      "route_ms": 294.29,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What is Tim's position on the team he signed with?",
+      "evidence": [
+        "D1:7"
+      ],
+      "category": 5,
+      "adversarial_answer": "shooting guard",
+      "answer": "shooting guard",
+      "sample_id": "conv-43",
+      "orig_qa_index": 179,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.25,
+      "route_ms": 264.61,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Which year did Audrey adopt the first three of her dogs?",
+      "answer": "2020",
+      "evidence": [
+        "D1:7"
+      ],
+      "category": 2,
+      "sample_id": "conv-44",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.06,
+      "route_ms": 314.87,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did Andrew start his new job as a financial analyst?",
+      "answer": "The week before March 27, 2023",
+      "evidence": [
+        "D1:2"
+      ],
+      "category": 2,
+      "sample_id": "conv-44",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "15 November 2023",
+      "latency_sec": 11.03,
+      "route_ms": 310.43,
+      "win_slots": 0,
+      "official_locomo_f1": 0.25
+    },
+    {
+      "question": "What kind of indoor activities has Andrew pursued with his girlfriend?",
+      "answer": "boardgames, volunteering at pet shelter, wine tasting, growing flowers",
+      "evidence": [
+        "D13:1",
+        "D23:1",
+        "D25:1",
+        "D19:15"
+      ],
+      "category": 1,
+      "sample_id": "conv-44",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Cafe visits and trying new places to eat",
+      "latency_sec": 19.43,
+      "route_ms": 337.76,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What kind of places have Andrew and his girlfriend checked out around the city?",
+      "answer": "cafes, new places to eat, open space for hikes, pet shelter, wine tasting event, park",
+      "evidence": [
+        "D3:1",
+        "D3:11",
+        "D4:2",
+        "D6:1",
+        "D13:1",
+        "D23:3",
+        "D25:1",
+        "D27:1"
+      ],
+      "category": 1,
+      "sample_id": "conv-44",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "New places to eat around town",
+      "latency_sec": 19.62,
+      "route_ms": 400.48,
+      "win_slots": 0,
+      "official_locomo_f1": 0.1333
+    },
+    {
+      "question": "When did Audrey make muffins for herself?",
+      "answer": "The week of April 3rd to 9th",
+      "evidence": [
+        "D3:18"
+      ],
+      "category": 2,
+      "sample_id": "conv-44",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "last week",
+      "latency_sec": 18.76,
+      "route_ms": 292.01,
+      "win_slots": 0,
+      "official_locomo_f1": 0.25
+    },
+    {
+      "question": "What is an indoor activity that Andrew would enjoy doing while make his dog happy?",
+      "answer": "cook dog treats",
+      "evidence": [
+        "D10:12",
+        "D12:1"
+      ],
+      "category": 3,
+      "sample_id": "conv-44",
+      "orig_qa_index": 19,
+      "rope16_v5_prediction": "Curling up and snuggling in a dog bed",
+      "latency_sec": 20.29,
+      "route_ms": 405.76,
+      "win_slots": 0,
+      "official_locomo_f1": 0.2222
+    },
+    {
+      "question": "Which meat does Audrey prefer eating more than others?",
+      "answer": "chicken",
+      "evidence": [
+        "D10:13",
+        "D10:23"
+      ],
+      "category": 3,
+      "sample_id": "conv-44",
+      "orig_qa_index": 20,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.11,
+      "route_ms": 291.16,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which specific type of bird mesmerizes Andrew?",
+      "answer": "Eagles",
+      "evidence": [
+        "D1:16"
+      ],
+      "category": 4,
+      "sample_id": "conv-44",
+      "orig_qa_index": 61,
+      "rope16_v5_prediction": "Eagles",
+      "latency_sec": 8.67,
+      "route_ms": 306.09,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What did Andrew express missing about exploring nature trails with his family's dog?",
+      "answer": "The peaceful moments",
+      "evidence": [
+        "D2:18"
+      ],
+      "category": 4,
+      "sample_id": "conv-44",
+      "orig_qa_index": 62,
+      "rope16_v5_prediction": "Peaceful moments out in nature",
+      "latency_sec": 19.72,
+      "route_ms": 408.56,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5714
+    },
+    {
+      "question": "What kind of pastries did Andrew and his girlfriend have at the cafe?",
+      "answer": "croissants, muffins, and tarts",
+      "evidence": [
+        "D3:17"
+      ],
+      "category": 4,
+      "sample_id": "conv-44",
+      "orig_qa_index": 63,
+      "rope16_v5_prediction": "Croissants, muffins, and tarts",
+      "latency_sec": 12.64,
+      "route_ms": 322.02,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Which specific type of bird mesmerizes Audrey?",
+      "evidence": [
+        "D1:16"
+      ],
+      "category": 5,
+      "adversarial_answer": "Eagles",
+      "answer": "Eagles",
+      "sample_id": "conv-44",
+      "orig_qa_index": 123,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.12,
+      "route_ms": 318.14,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What kind of flowers does Andrew have a tattoo of?",
+      "evidence": [
+        "D3:26"
+      ],
+      "category": 5,
+      "adversarial_answer": "sunflowers",
+      "answer": "sunflowers",
+      "sample_id": "conv-44",
+      "orig_qa_index": 124,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.15,
+      "route_ms": 274.75,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What are John's suspected health problems?",
+      "answer": "Obesity",
+      "evidence": [
+        "D1:27"
+      ],
+      "category": 3,
+      "sample_id": "conv-47",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.39,
+      "route_ms": 266.87,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which recreational activity was James pursuing on March 16, 2022?",
+      "answer": "bowling",
+      "evidence": [
+        "D1:26"
+      ],
+      "category": 2,
+      "sample_id": "conv-47",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "Bowling",
+      "latency_sec": 15.23,
+      "route_ms": 393.23,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Which places or events have John and James planned to meet at?",
+      "answer": "VR Club, McGee's, baseball game",
+      "evidence": [
+        "D1:36",
+        "D21:15",
+        "D23:5",
+        "D23:6"
+      ],
+      "category": 1,
+      "sample_id": "conv-47",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "McGee's Pub",
+      "latency_sec": 19.08,
+      "route_ms": 310.72,
+      "win_slots": 0,
+      "official_locomo_f1": 0.2222
+    },
+    {
+      "question": "Do both James and John have pets?",
+      "answer": "No",
+      "evidence": [
+        "D1:12",
+        "D2:18"
+      ],
+      "category": 1,
+      "sample_id": "conv-47",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "No, only James has pets",
+      "latency_sec": 18.29,
+      "route_ms": 249.96,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "When did John resume playing drums in his adulthood?",
+      "answer": "February 2022",
+      "evidence": [
+        "D3:5"
+      ],
+      "category": 2,
+      "sample_id": "conv-47",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 18.96,
+      "route_ms": 310.08,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Does James live in Connecticut?",
+      "answer": "Likely yes",
+      "evidence": [
+        "D5:1"
+      ],
+      "category": 3,
+      "sample_id": "conv-47",
+      "orig_qa_index": 6,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 11.18,
+      "route_ms": 264.66,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did James adopt Ned?",
+      "answer": "first week of April 2022",
+      "evidence": [
+        "D5:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-47",
+      "orig_qa_index": 10,
+      "rope16_v5_prediction": "15 April 2022",
+      "latency_sec": 14.15,
+      "route_ms": 256.09,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "What programming languages has James worked with?",
+      "answer": "Python and C++",
+      "evidence": [
+        "D1:8"
+      ],
+      "category": 4,
+      "sample_id": "conv-47",
+      "orig_qa_index": 67,
+      "rope16_v5_prediction": "Python and C++",
+      "latency_sec": 7.66,
+      "route_ms": 268.07,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What type of mobile application does James plan to build with John?",
+      "answer": "An app for dog walking and pet care",
+      "evidence": [
+        "D1:14"
+      ],
+      "category": 4,
+      "sample_id": "conv-47",
+      "orig_qa_index": 68,
+      "rope16_v5_prediction": "Dog walking and pet care app",
+      "latency_sec": 19.46,
+      "route_ms": 320.71,
+      "win_slots": 0,
+      "official_locomo_f1": 0.9091
+    },
+    {
+      "question": "How does James plan to make his dog-sitting app unique?",
+      "answer": "By allowing users to customize their pup's preferences/needs",
+      "evidence": [
+        "D1:16"
+      ],
+      "category": 4,
+      "sample_id": "conv-47",
+      "orig_qa_index": 69,
+      "rope16_v5_prediction": "Personal touch with pup's preferences and needs",
+      "latency_sec": 19.47,
+      "route_ms": 313.22,
+      "win_slots": 0,
+      "official_locomo_f1": 0.1429
+    },
+    {
+      "question": "What did John adopt in April 2022?",
+      "evidence": [
+        "D5:1"
+      ],
+      "category": 5,
+      "adversarial_answer": "a pup",
+      "answer": "a pup",
+      "sample_id": "conv-47",
+      "orig_qa_index": 150,
+      "rope16_v5_prediction": "A pup named Ned",
+      "latency_sec": 18.64,
+      "route_ms": 271.16,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What is the name of the kitten that was adopted by James?",
+      "evidence": [
+        "D5:1"
+      ],
+      "category": 5,
+      "adversarial_answer": "Ned",
+      "answer": "Ned",
+      "sample_id": "conv-47",
+      "orig_qa_index": 151,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.3,
+      "route_ms": 266.53,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What kind of project was Jolene working on in the beginning of January 2023?",
+      "answer": "electricity engineering project",
+      "evidence": [
+        "D1:2"
+      ],
+      "category": 2,
+      "sample_id": "conv-48",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 20.01,
+      "route_ms": 401.0,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which of Deborah`s family and friends have passed away?",
+      "answer": "mother, father, her friend Karlie",
+      "evidence": [
+        "D1:5",
+        "D2:1",
+        "D6:4"
+      ],
+      "category": 1,
+      "sample_id": "conv-48",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "Mother",
+      "latency_sec": 18.65,
+      "route_ms": 290.17,
+      "win_slots": 0,
+      "official_locomo_f1": 0.3333
+    },
+    {
+      "question": "When did Deborah`s mother pass away?",
+      "answer": "a few years before 2023",
+      "evidence": [
+        "D1:5"
+      ],
+      "category": 2,
+      "sample_id": "conv-48",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 18.82,
+      "route_ms": 272.48,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did Jolene`s mother pass away?",
+      "answer": "in 2022",
+      "evidence": [
+        "D1:6"
+      ],
+      "category": 2,
+      "sample_id": "conv-48",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "2022",
+      "latency_sec": 17.67,
+      "route_ms": 285.87,
+      "win_slots": 0,
+      "official_locomo_f1": 0.6667
+    },
+    {
+      "question": "In what country did Jolene's mother buy her the pendant?",
+      "answer": "In France",
+      "evidence": [
+        "D1:8"
+      ],
+      "category": 3,
+      "sample_id": "conv-48",
+      "orig_qa_index": 5,
+      "rope16_v5_prediction": "Paris",
+      "latency_sec": 18.94,
+      "route_ms": 308.89,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What symbolic gifts do Deborah and Jolene have from their mothers?",
+      "answer": "pendants",
+      "evidence": [
+        "D1:8",
+        "D1:9"
+      ],
+      "category": 1,
+      "sample_id": "conv-48",
+      "orig_qa_index": 6,
+      "rope16_v5_prediction": "Pendants",
+      "latency_sec": 13.62,
+      "route_ms": 324.74,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Is Deborah married?",
+      "answer": "yes",
+      "evidence": [
+        "D2:5",
+        "D19:11",
+        "D23:4",
+        "D28:11"
+      ],
+      "category": 3,
+      "sample_id": "conv-48",
+      "orig_qa_index": 11,
+      "rope16_v5_prediction": "No, not married",
+      "latency_sec": 18.17,
+      "route_ms": 244.77,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What pets does Jolene have?",
+      "answer": "snakes",
+      "evidence": [
+        "D2:20",
+        "D2:22",
+        "D2:24"
+      ],
+      "category": 4,
+      "sample_id": "conv-48",
+      "orig_qa_index": 15,
+      "rope16_v5_prediction": "Susie and Seraphim (snakes)",
+      "latency_sec": 19.27,
+      "route_ms": 248.42,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "What are the names of Jolene's snakes?",
+      "answer": "Susie, Seraphim",
+      "evidence": [
+        "D2:20",
+        "D2:22"
+      ],
+      "category": 4,
+      "sample_id": "conv-48",
+      "orig_qa_index": 16,
+      "rope16_v5_prediction": "Susie and Seraphim",
+      "latency_sec": 12.84,
+      "route_ms": 269.26,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What are Jolene's favorite books?",
+      "answer": "Sapiens, Avalanche by Neal Stephenson",
+      "evidence": [
+        "D4:21",
+        "D4:23"
+      ],
+      "category": 4,
+      "sample_id": "conv-48",
+      "orig_qa_index": 25,
+      "rope16_v5_prediction": "Sapiens, Avalanche",
+      "latency_sec": 18.72,
+      "route_ms": 270.77,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5714
+    },
+    {
+      "question": "What are the names of Deborah's snakes?",
+      "evidence": [
+        "D2:20",
+        "D2:22"
+      ],
+      "category": 5,
+      "adversarial_answer": "Susie, Seraphim",
+      "answer": "Susie, Seraphim",
+      "sample_id": "conv-48",
+      "orig_qa_index": 191,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 18.75,
+      "route_ms": 267.75,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What are Deborah's favorite books?",
+      "evidence": [
+        "D4:21",
+        "D4:23"
+      ],
+      "category": 5,
+      "adversarial_answer": "Sapiens, Avalanche by Neal Stephenson",
+      "answer": "Sapiens, Avalanche by Neal Stephenson",
+      "sample_id": "conv-48",
+      "orig_qa_index": 192,
+      "rope16_v5_prediction": "Sapiens, Avalanche",
+      "latency_sec": 18.69,
+      "route_ms": 264.93,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What kind of car does Evan drive?",
+      "answer": "Prius",
+      "evidence": [
+        "D1:2",
+        "D1:4",
+        "D18:1",
+        "D18:3",
+        "D22:2"
+      ],
+      "category": 1,
+      "sample_id": "conv-49",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Prius",
+      "latency_sec": 13.33,
+      "route_ms": 264.29,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What kinds of things did Evan have broken?",
+      "answer": "His old Prius and his new Prius.",
+      "evidence": [
+        "D18:1",
+        "D18:2",
+        "D18:3",
+        "D1:2",
+        "D1:4"
+      ],
+      "category": 1,
+      "sample_id": "conv-49",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "Prius, keys",
+      "latency_sec": 18.83,
+      "route_ms": 272.62,
+      "win_slots": 0,
+      "official_locomo_f1": 0.2857
+    },
+    {
+      "question": "Which hobby did Sam take up in May 2023?",
+      "answer": "painting",
+      "evidence": [
+        "D1:11"
+      ],
+      "category": 2,
+      "sample_id": "conv-49",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "Painting",
+      "latency_sec": 19.14,
+      "route_ms": 288.0,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Which country was Evan visiting in May 2023?",
+      "answer": "Canada",
+      "evidence": [
+        "D2:1"
+      ],
+      "category": 3,
+      "sample_id": "conv-49",
+      "orig_qa_index": 5,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.05,
+      "route_ms": 294.01,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did Evan go to Jasper with his family?",
+      "answer": "weekend before May 24, 2023",
+      "evidence": [
+        "D2:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-49",
+      "orig_qa_index": 9,
+      "rope16_v5_prediction": "Last weekend (12-13 August 2023)",
+      "latency_sec": 19.86,
+      "route_ms": 272.49,
+      "win_slots": 0,
+      "official_locomo_f1": 0.4
+    },
+    {
+      "question": "Which type of vacation would Evan prefer with his family, walking tours in metropolitan cities or camping trip in the outdoors?",
+      "answer": "camping trip in the outdoors",
+      "evidence": [
+        "D2:1",
+        "D2:3",
+        "D19:1",
+        "D19:3"
+      ],
+      "category": 3,
+      "sample_id": "conv-49",
+      "orig_qa_index": 10,
+      "rope16_v5_prediction": "Camping trip in the outdoors",
+      "latency_sec": 20.11,
+      "route_ms": 477.64,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "When did Sam first go to the doctor and find out he had a weight problem?",
+      "answer": "A few days before May 24, 2023.",
+      "evidence": [
+        "D2:6"
+      ],
+      "category": 2,
+      "sample_id": "conv-49",
+      "orig_qa_index": 12,
+      "rope16_v5_prediction": "6 November 2023",
+      "latency_sec": 19.64,
+      "route_ms": 308.57,
+      "win_slots": 0,
+      "official_locomo_f1": 0.2222
+    },
+    {
+      "question": "What type of car did Evan get after his old Prius broke down?",
+      "answer": "new Prius",
+      "evidence": [
+        "D1:2"
+      ],
+      "category": 4,
+      "sample_id": "conv-49",
+      "orig_qa_index": 83,
+      "rope16_v5_prediction": "Prius",
+      "latency_sec": 9.79,
+      "route_ms": 402.91,
+      "win_slots": 0,
+      "official_locomo_f1": 0.6667
+    },
+    {
+      "question": "How did Evan get into watercolor painting?",
+      "answer": "friend's advice",
+      "evidence": [
+        "D1:16"
+      ],
+      "category": 4,
+      "sample_id": "conv-49",
+      "orig_qa_index": 84,
+      "rope16_v5_prediction": "A friend gave him advice and he was hooked",
+      "latency_sec": 19.55,
+      "route_ms": 279.25,
+      "win_slots": 0,
+      "official_locomo_f1": 0.4444
+    },
+    {
+      "question": "What did Evan start doing a few years back as a stress-buster?",
+      "answer": "watercolor painting",
+      "evidence": [
+        "D1:14"
+      ],
+      "category": 4,
+      "sample_id": "conv-49",
+      "orig_qa_index": 85,
+      "rope16_v5_prediction": "Painting (watercolor)",
+      "latency_sec": 19.34,
+      "route_ms": 321.64,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What type of car did Sam get after his old Prius broke down?",
+      "evidence": [
+        "D1:2"
+      ],
+      "category": 5,
+      "adversarial_answer": "new Prius",
+      "answer": "new Prius",
+      "sample_id": "conv-49",
+      "orig_qa_index": 156,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 14.48,
+      "route_ms": 402.69,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "How did Sam get into watercolor painting?",
+      "evidence": [
+        "D1:16"
+      ],
+      "category": 5,
+      "adversarial_answer": "friend's advice",
+      "answer": "friend's advice",
+      "sample_id": "conv-49",
+      "orig_qa_index": 157,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 18.09,
+      "route_ms": 268.51,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "When did Calvin first travel to Tokyo?",
+      "answer": "between 26 March and 20 April 2023",
+      "evidence": [
+        "D3:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-50",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "24 October 2023",
+      "latency_sec": 19.15,
+      "route_ms": 285.68,
+      "win_slots": 0,
+      "official_locomo_f1": 0.2222
+    },
+    {
+      "question": "What items did Calvin buy in March 2023?",
+      "answer": "mansion in Japan, luxury car Ferrari 488 GTB",
+      "evidence": [
+        "D1:3",
+        "D2:1"
+      ],
+      "category": 1,
+      "sample_id": "conv-50",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "New luxury car, new mansion, new tunes",
+      "latency_sec": 19.15,
+      "route_ms": 293.65,
+      "win_slots": 0,
+      "official_locomo_f1": 0.45
+    },
+    {
+      "question": "When did Dave see Aerosmith perform live?",
+      "answer": "on the weekend before March 26, 2023",
+      "evidence": [
+        "D2:10"
+      ],
+      "category": 2,
+      "sample_id": "conv-50",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "14 October 2023",
+      "latency_sec": 19.53,
+      "route_ms": 296.32,
+      "win_slots": 0,
+      "official_locomo_f1": 0.2222
+    },
+    {
+      "question": "Which bands has Dave enjoyed listening to?",
+      "answer": "Aerosmith, The Fireworks",
+      "evidence": [
+        "D2:10",
+        "D23:9"
+      ],
+      "category": 1,
+      "sample_id": "conv-50",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Aerosmith",
+      "latency_sec": 14.24,
+      "route_ms": 271.17,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "Which country do Calvin and Dave want to meet in?",
+      "answer": "United States",
+      "evidence": [
+        "D3:9",
+        "D3:10"
+      ],
+      "category": 3,
+      "sample_id": "conv-50",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "United States",
+      "latency_sec": 18.81,
+      "route_ms": 301.18,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Does Dave's shop employ a lot of people?",
+      "answer": "Yes",
+      "evidence": [
+        "D4:17"
+      ],
+      "category": 3,
+      "sample_id": "conv-50",
+      "orig_qa_index": 7,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 16.65,
+      "route_ms": 288.15,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did Dave start his car maintenance shop?",
+      "answer": "May 1, 2023",
+      "evidence": [
+        "D4:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-50",
+      "orig_qa_index": 8,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.18,
+      "route_ms": 290.41,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "How long did Calvin plan to stay in Japan?",
+      "answer": "A few months",
+      "evidence": [
+        "D1:15"
+      ],
+      "category": 4,
+      "sample_id": "conv-50",
+      "orig_qa_index": 71,
+      "rope16_v5_prediction": "a few months",
+      "latency_sec": 14.08,
+      "route_ms": 292.03,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Which band was Dave's favorite at the music festival in April 2023?",
+      "answer": "Aerosmith",
+      "evidence": [
+        "D2:10"
+      ],
+      "category": 4,
+      "sample_id": "conv-50",
+      "orig_qa_index": 72,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.51,
+      "route_ms": 327.49,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Where did Calvin attend a music festival in April 2023?",
+      "answer": "Tokyo",
+      "evidence": [
+        "D3:1"
+      ],
+      "category": 4,
+      "sample_id": "conv-50",
+      "orig_qa_index": 73,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.44,
+      "route_ms": 314.7,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which DJ was Dave's favorite at the music festival in April 2023?",
+      "evidence": [
+        "D2:10"
+      ],
+      "category": 5,
+      "adversarial_answer": "Aerosmith",
+      "answer": "Aerosmith",
+      "sample_id": "conv-50",
+      "orig_qa_index": 158,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.27,
+      "route_ms": 326.85,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What advice did Calvin receive from the chef at the music festival?",
+      "evidence": [
+        "D3:7"
+      ],
+      "category": 5,
+      "adversarial_answer": "to stay true to himself and sound unique",
+      "answer": "to stay true to himself and sound unique",
+      "sample_id": "conv-50",
+      "orig_qa_index": 159,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 19.44,
+      "route_ms": 308.96,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    }
+  ],
+  "evaluation_scope": "120-QA stratified subset (12 QAs x 10 conversations across all 5 categories; 120 / 1,986 upstream QAs)"
+}

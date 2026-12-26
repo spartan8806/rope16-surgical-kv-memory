@@ -1,0 +1,12 @@
+# Bytecode & caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Hard block against accidental model/sidecar weight commits in Stage-1 preview
+*.bin
+*.kv
+*.gguf
+*.pt
+*.pth
+*.safetensors

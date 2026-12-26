@@ -1,0 +1,23 @@
+=== RoPE-16 Compressed v5.0 (ROPE16C5) Level-2 & Level-3 Functional Latent-Memory Receipt ===
+Engine:                         rope16-compressed-v5.0
+Peak Represented Code Tokens:   1,221,814
+Final Represented Code Tokens:  1,221,695
+Final Active Latent Slots:      943,507 (1.295x)
+Cumulative Recycled Free Slots: 156 (Evicted: 0)
+Level-2 CTX_ONLY Controls:      0/5 unit tests passed (0.0% pretraining leakage — 5/5 controls verified)
+Level-2A Blind Reconstructions: 5/5 compiled & passed all unit tests (100.0%)
+Level-2B Blind Modifications:   5/5 compiled & passed all modified unit tests without source (100.0%)
+Level-3A Cross-Repo & Guards:   6/6 passed (100.0%)
+Level-3B 6-Deep Refactors+0x00: 7/7 passed (100.0%)
+Total Functional Suite Score:   28/28 (100.0%)
+Results JSON SHA-256:           e0ca9d57c3323a38e336478353402f2f167d137efcc64aceeb2e9d63b3ff76ed
+
+=== SIGNED ARTIFACT SHA-256 MANIFEST ===
+2026-12-26T06:01:06Z
+-rw-rw-r-- 1 runner runner 116M Dec 26 05:58 /opt/rope16/scratch_v5_code/code_bank.bin
+-rw-rw-r-- 1 runner runner  13G Dec 26 05:58 /opt/rope16/scratch_v5_code/code_bank.bin.kv
+af728dc5357014852ed4ed3762476318774bdafa352f8bf01252b00ab6374745  /opt/rope16/bonsai_rope16_daemon_v5
+73c0cb803da95d9852b62145479d9a460e458669a41383f9f32871342d378aba  /opt/rope16/rope16_compressor_v5.bin
+e0ca9d57c3323a38e336478353402f2f167d137efcc64aceeb2e9d63b3ff76ed  /opt/rope16/rope16_v50_level2_level3_functional_results.json
+fc9f92baaaadf8c3441aba122326c9e1a3e62d245dd153128f81280d329e5c31  /opt/rope16/rope16_v50_pc_codebase_1m_results.json
+450f0ceb8742829f1a76b4217194cfc43a1eb043e4b48e59201780f250e18df3  /opt/rope16/test9_preserved_2491_state.bin

@@ -1,0 +1,10 @@
+=== ROPE16-COMPRESSED-V5.0 (ROPE16C5) 1,005,000+ REPRESENTED-TOKEN STORAGE RECEIPT ===
+2026-12-25T16:40:10Z
+-rw-rw-r-- 1 runner runner 95M Dec 25 16:39 /opt/rope16/scratch_v5_1m/bank_v5_1m.bin
+-rw-rw-r-- 1 runner runner 11G Dec 25 16:39 /opt/rope16/scratch_v5_1m/bank_v5_1m.bin.kv
+/opt/rope16/scratch_v5_1m/bank_v5_1m.bin 99506880 bytes
+/opt/rope16/scratch_v5_1m/bank_v5_1m.bin.kv 10858681296 bytes
+{"known_zero": false, "engine": "rope16-compressed-v5.0", "unbounded": true, "routed_window_slots": 1920, "bytes_per_slot": 14096, "represented_tokens": 1005556, "token_to_slot_ratio": 1.294, "state_bytes": 10957694752, "ram_index_bytes": 99506816, "total_occ": 777362, "total_active_slots": 777362, "total_capacity_slots": 2020773, "hw_ceiling_slots": 2020773, "allocated_pool_slots": 777397, "ram_avail_mib": 12144.4, "disk_avail_mib": 18762.7, "active_packets": 27588, "reused_slots": 148, "evicted_slots": 0, "next_entry_id": 631, "active_heads": 16, "n_heads": 16, "head_slots": [777362, 777362, 777362, 777362, 777362, 777362, 777362, 777362, 777362, 777362, 777362, 777362, 777362, 777362, 777362, 777362], "layer_attn_pct": [35.6, 27.1, 23.9, 25.4, 23.5, 22.8, 26.4, 27.4, 29.8, 30.5, 30.8, 33.2, 41.5, 39.9, 38.8, 33.5], "head_u_max": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  466G  428G   19G  96% /

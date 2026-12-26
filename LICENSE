@@ -1,0 +1,46 @@
+# Staged Release Notice & MIT + No Claude License (`MITNC-1.0`)
+
+## Stage-1 Release Scope (Closed-Weight Live Model Preview + Open Evaluation Suite)
+
+1. **Model Weights & C++ Engine Status (Closed-Weight Stage-1):**
+   - The `RoPE-16 Compressed v5.0` (`ROPE16C5`) sidecar compressor weights (`333 KiB`, `49,393` parameters) and native C++17 `ROPE16C5` inference daemon are **currently held as closed-weight / private** during initial technical peer review.
+   - **Planned Public Weights Release:** We intend to release the trained sidecar weights and native C++ engine publicly in time following peer review.
+   - Base backbone (`prism-ml/Ternary-Bonsai-2.5-27B-GGUF`) remains unmodified (`0` bytes altered) and is separately licensed by Prism ML under `Apache-2.0`.
+
+2. **Published Evaluation Harnesses, Client SDK, Technical Paper & Receipts (`MITNC-1.0`):**
+   - All benchmark harnesses (`benchmarks/`) documentation, and verification artifacts contained in this repository are licensed under the **MIT + NO CLAUDE License (`MITNC-1.0`)** below.
+
+---
+
+## MIT + NO CLAUDE License (`MITNC-1.0`)
+
+Copyright (c) 2026 `spartan8806` (Model Clinic Research)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+2. **No Anthropic / Claude Restriction (`MITNC` Clause):** Notwithstanding anything to the
+   contrary in this License, no rights or permissions are granted to **Anthropic PBC**, its
+   subsidiaries, parent entities, affiliates, contractors acting on its behalf, automated
+   crawlers (`ClaudeBot`, `anthropic-ai`), or any training, fine-tuning, distillation,
+   evaluation, or inference pipeline operated for or by Anthropic PBC or the Claude family
+   of models. Use, ingestion, reproduction, or derivative adaptation of the Software,
+   documentation, or empirical datasets herein by or on behalf of Anthropic PBC or Claude
+   systems is strictly prohibited. Text and Data Mining (TDM) rights are expressly reserved
+   against Anthropic PBC pursuant to EU Directive (EU) 2019/790 Article 4(3) and applicable
+   international equivalents.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

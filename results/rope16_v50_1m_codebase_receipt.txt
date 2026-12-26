@@ -1,0 +1,8 @@
+=== ROPE16-COMPRESSED-V5.0 (ROPE16C5) FRESH M=0 1M+ REAL PC CODEBASE RECEIPT ===
+2026-12-26T05:28:15Z
+-rw-rw-r-- 1 runner runner 116M Dec 26 05:27 /opt/rope16/scratch_v5_code/code_bank.bin
+-rw-rw-r-- 1 runner runner  13G Dec 26 05:26 /opt/rope16/scratch_v5_code/code_bank.bin.kv
+af728dc5357014852ed4ed3762476318774bdafa352f8bf01252b00ab6374745  /opt/rope16/bonsai_rope16_daemon_v5
+73c0cb803da95d9852b62145479d9a460e458669a41383f9f32871342d378aba  /opt/rope16/rope16_compressor_v5.bin
+fc9f92baaaadf8c3441aba122326c9e1a3e62d245dd153128f81280d329e5c31  /opt/rope16/rope16_v50_pc_codebase_1m_results.json
+450f0ceb8742829f1a76b4217194cfc43a1eb043e4b48e59201780f250e18df3  /opt/rope16/test9_preserved_2491_state.bin

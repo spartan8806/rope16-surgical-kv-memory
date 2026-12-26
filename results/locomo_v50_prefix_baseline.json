@@ -1,0 +1,2019 @@
+{
+  "benchmark": "LoCoMo Official Multi-Session Conversational Memory Benchmark (ACL 2024, snap-research/locomo)",
+  "engine": "rope16-compressed-v5.0",
+  "scorer": "snap-research/locomo/task_eval/evaluation.py :: eval_question_answering (unmodified PorterStemmer F1)",
+  "category_blind_prompt": true,
+  "conversations_evaluated": 10,
+  "total_questions_evaluated": 120,
+  "official_overall_f1_pct": 40.03,
+  "official_non_adversarial_f1_pct": 28.04,
+  "by_category": {
+    "cat_1_Multi-Hop": {
+      "count": 21,
+      "official_f1_pct": 26.29
+    },
+    "cat_2_Temporal": {
+      "count": 30,
+      "official_f1_pct": 11.5
+    },
+    "cat_3_Open-Domain / Inference": {
+      "count": 18,
+      "official_f1_pct": 8.04
+    },
+    "cat_4_Single-Hop": {
+      "count": 31,
+      "official_f1_pct": 56.84
+    },
+    "cat_5_Adversarial Abstention": {
+      "count": 20,
+      "official_f1_pct": 100.0
+    }
+  },
+  "elapsed_sec": 2194.53,
+  "conversations": [
+    {
+      "sample_id": "conv-26",
+      "sessions": 19,
+      "represented_tokens": 18562,
+      "compressed_slots": 11980,
+      "ingest_sec": 40.18,
+      "qa_count": 12,
+      "official_mean_f1": 0.4159
+    },
+    {
+      "sample_id": "conv-30",
+      "sessions": 19,
+      "represented_tokens": 14492,
+      "compressed_slots": 9635,
+      "ingest_sec": 28.33,
+      "qa_count": 12,
+      "official_mean_f1": 0.303
+    },
+    {
+      "sample_id": "conv-41",
+      "sessions": 32,
+      "represented_tokens": 27387,
+      "compressed_slots": 17272,
+      "ingest_sec": 53.01,
+      "qa_count": 12,
+      "official_mean_f1": 0.3826
+    },
+    {
+      "sample_id": "conv-42",
+      "sessions": 29,
+      "represented_tokens": 23994,
+      "compressed_slots": 15815,
+      "ingest_sec": 47.27,
+      "qa_count": 12,
+      "official_mean_f1": 0.3496
+    },
+    {
+      "sample_id": "conv-43",
+      "sessions": 29,
+      "represented_tokens": 27218,
+      "compressed_slots": 17520,
+      "ingest_sec": 52.99,
+      "qa_count": 12,
+      "official_mean_f1": 0.5333
+    },
+    {
+      "sample_id": "conv-44",
+      "sessions": 28,
+      "represented_tokens": 26711,
+      "compressed_slots": 17305,
+      "ingest_sec": 52.06,
+      "qa_count": 12,
+      "official_mean_f1": 0.3898
+    },
+    {
+      "sample_id": "conv-47",
+      "sessions": 31,
+      "represented_tokens": 25465,
+      "compressed_slots": 16401,
+      "ingest_sec": 50.08,
+      "qa_count": 12,
+      "official_mean_f1": 0.4807
+    },
+    {
+      "sample_id": "conv-48",
+      "sessions": 30,
+      "represented_tokens": 25140,
+      "compressed_slots": 16415,
+      "ingest_sec": 49.37,
+      "qa_count": 12,
+      "official_mean_f1": 0.385
+    },
+    {
+      "sample_id": "conv-49",
+      "sessions": 25,
+      "represented_tokens": 20364,
+      "compressed_slots": 13017,
+      "ingest_sec": 40.01,
+      "qa_count": 12,
+      "official_mean_f1": 0.4976
+    },
+    {
+      "sample_id": "conv-50",
+      "sessions": 30,
+      "represented_tokens": 25479,
+      "compressed_slots": 16585,
+      "ingest_sec": 50.1,
+      "qa_count": 12,
+      "official_mean_f1": 0.2658
+    }
+  ],
+  "records": [
+    {
+      "question": "When did Caroline go to the LGBTQ support group?",
+      "answer": "7 May 2023",
+      "evidence": [
+        "D1:3"
+      ],
+      "category": 2,
+      "sample_id": "conv-26",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "12 September 2023",
+      "latency_sec": 11.84,
+      "route_ms": 204.9,
+      "win_slots": 0,
+      "official_locomo_f1": 0.3333
+    },
+    {
+      "question": "When did Melanie paint a sunrise?",
+      "answer": 2022,
+      "evidence": [
+        "D1:12"
+      ],
+      "category": 2,
+      "sample_id": "conv-26",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 1], [Entry 11], [Entry 14], [Entry 17]) out of 11980 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.27,
+      "route_ms": 175.46,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What fields would Caroline be likely to pursue in her educaton?",
+      "answer": "Psychology, counseling certification",
+      "evidence": [
+        "D1:9",
+        "D1:11"
+      ],
+      "category": 3,
+      "sample_id": "conv-26",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Counseling and mental health.",
+      "latency_sec": 11.67,
+      "route_ms": 200.12,
+      "win_slots": 0,
+      "official_locomo_f1": 0.3333
+    },
+    {
+      "question": "What did Caroline research?",
+      "answer": "Adoption agencies",
+      "evidence": [
+        "D2:8"
+      ],
+      "category": 1,
+      "sample_id": "conv-26",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 7], [Entry 12], [Entry 18], [Entry 19]) out of 11980 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.19,
+      "route_ms": 150.17,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What is Caroline's identity?",
+      "answer": "Transgender woman",
+      "evidence": [
+        "D1:5"
+      ],
+      "category": 1,
+      "sample_id": "conv-26",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "trans woman",
+      "latency_sec": 11.03,
+      "route_ms": 147.78,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "When did Melanie run a charity race?",
+      "answer": "The sunday before 25 May 2023",
+      "evidence": [
+        "D2:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-26",
+      "orig_qa_index": 5,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 2], [Entry 4], [Entry 7], [Entry 15]) out of 11980 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 16.95,
+      "route_ms": 178.55,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0241
+    },
+    {
+      "question": "Would Caroline still want to pursue counseling as a career if she hadn't received support growing up?",
+      "answer": "Likely no",
+      "evidence": [
+        "D4:15",
+        "D3:5"
+      ],
+      "category": 3,
+      "sample_id": "conv-26",
+      "orig_qa_index": 14,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 1], [Entry 2], [Entry 3], [Entry 4], [Entry 5]) out of 11980 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.95,
+      "route_ms": 247.82,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What did the charity race raise awareness for?",
+      "answer": "mental health",
+      "evidence": [
+        "D2:2"
+      ],
+      "category": 4,
+      "sample_id": "conv-26",
+      "orig_qa_index": 82,
+      "rope16_v5_prediction": "mental health",
+      "latency_sec": 5.69,
+      "route_ms": 171.97,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What did Melanie realize after the charity race?",
+      "answer": "self-care is important",
+      "evidence": [
+        "D2:3"
+      ],
+      "category": 4,
+      "sample_id": "conv-26",
+      "orig_qa_index": 83,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 1], [Entry 2], [Entry 3], [Entry 4]) out of 11980 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.11,
+      "route_ms": 193.86,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "How does Melanie prioritize self-care?",
+      "answer": "by carving out some me-time each day for activities like running, reading, or playing the violin",
+      "evidence": [
+        "D2:5"
+      ],
+      "category": 4,
+      "sample_id": "conv-26",
+      "orig_qa_index": 84,
+      "rope16_v5_prediction": "carving out me-time each day - running, reading, or playing violin",
+      "latency_sec": 11.39,
+      "route_ms": 174.63,
+      "win_slots": 0,
+      "official_locomo_f1": 0.8
+    },
+    {
+      "question": "What did Caroline realize after her charity race?",
+      "evidence": [
+        "D2:3"
+      ],
+      "category": 5,
+      "adversarial_answer": "self-care is important",
+      "answer": "self-care is important",
+      "sample_id": "conv-26",
+      "orig_qa_index": 152,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 1], [Entry 2], [Entry 3], [Entry 4], [Entry 5]) out of 11980 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.56,
+      "route_ms": 199.05,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What are Melanie's plans for the summer with respect to adoption?",
+      "evidence": [
+        "D2:8"
+      ],
+      "category": 5,
+      "adversarial_answer": "researching adoption agencies",
+      "answer": "researching adoption agencies",
+      "sample_id": "conv-26",
+      "orig_qa_index": 153,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 2], [Entry 11], [Entry 12], [Entry 16], [Entry 17]) out of 11980 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.91,
+      "route_ms": 195.29,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "When Jon has lost his job as a banker?",
+      "answer": "19 January, 2023",
+      "evidence": [
+        "D1:2"
+      ],
+      "category": 2,
+      "sample_id": "conv-30",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "15 June 2023",
+      "latency_sec": 11.66,
+      "route_ms": 176.33,
+      "win_slots": 0,
+      "official_locomo_f1": 0.3333
+    },
+    {
+      "question": "When Gina has lost her job at Door Dash?",
+      "answer": "January, 2023",
+      "evidence": [
+        "D1:3"
+      ],
+      "category": 2,
+      "sample_id": "conv-30",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 1], [Entry 6], [Entry 14], [Entry 16]) out of 9635 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.39,
+      "route_ms": 204.41,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "How do Jon and Gina both like to destress?",
+      "answer": "by dancing",
+      "evidence": [
+        "D1:7",
+        "D1:6"
+      ],
+      "category": 4,
+      "sample_id": "conv-30",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Dancing",
+      "latency_sec": 11.33,
+      "route_ms": 195.18,
+      "win_slots": 0,
+      "official_locomo_f1": 0.6667
+    },
+    {
+      "question": "What do Jon and Gina both have in common?",
+      "answer": "They lost their jobs and decided to start their own businesses.",
+      "evidence": [
+        "D1:2",
+        "D1:3",
+        "D1:4",
+        "D2:1"
+      ],
+      "category": 1,
+      "sample_id": "conv-30",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Both have businesses and a passion for dance.",
+      "latency_sec": 11.77,
+      "route_ms": 180.37,
+      "win_slots": 0,
+      "official_locomo_f1": 0.125
+    },
+    {
+      "question": "Why did Jon decide to start his dance studio?",
+      "answer": "He lost his job and decided to start his own business to share his passion.",
+      "evidence": [
+        "D1:2",
+        "D1:4"
+      ],
+      "category": 4,
+      "sample_id": "conv-30",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "passion and escape since childhood, to share joy with others.",
+      "latency_sec": 11.97,
+      "route_ms": 190.82,
+      "win_slots": 0,
+      "official_locomo_f1": 0.2609
+    },
+    {
+      "question": "What Jon thinks the ideal dance studio should look like?",
+      "answer": "By the water, with natural light and Marley flooring",
+      "evidence": [
+        "D1:20",
+        "D2:4",
+        "D2:8"
+      ],
+      "category": 1,
+      "sample_id": "conv-30",
+      "orig_qa_index": 5,
+      "rope16_v5_prediction": "Great natural light, downtown location, good dance floor",
+      "latency_sec": 11.75,
+      "route_ms": 195.58,
+      "win_slots": 0,
+      "official_locomo_f1": 0.25
+    },
+    {
+      "question": "When is Jon's group performing at a festival?",
+      "answer": "February, 2023",
+      "evidence": [
+        "D1:24"
+      ],
+      "category": 2,
+      "sample_id": "conv-30",
+      "orig_qa_index": 6,
+      "rope16_v5_prediction": "next month",
+      "latency_sec": 7.86,
+      "route_ms": 179.52,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which city have both Jean and John visited?",
+      "answer": "Rome",
+      "evidence": [
+        "D2:5",
+        "D15:1"
+      ],
+      "category": 1,
+      "sample_id": "conv-30",
+      "orig_qa_index": 9,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 12], [Entry 14], [Entry 17], [Entry 18]) out of 9635 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.38,
+      "route_ms": 173.36,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What is Gina's favorite style of dance?",
+      "answer": "Contemporary",
+      "evidence": [
+        "D1:9"
+      ],
+      "category": 4,
+      "sample_id": "conv-30",
+      "orig_qa_index": 39,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 3], [Entry 5], [Entry 13], [Entry 15]) out of 9635 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.31,
+      "route_ms": 174.49,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What is Jon's favorite style of dance?",
+      "answer": "Contemporary",
+      "evidence": [
+        "D1:8"
+      ],
+      "category": 4,
+      "sample_id": "conv-30",
+      "orig_qa_index": 40,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 4], [Entry 5], [Entry 9], [Entry 13]) out of 9635 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.21,
+      "route_ms": 174.43,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What temporary job did Jon take to cover expenses?",
+      "evidence": [
+        "D18:2"
+      ],
+      "category": 5,
+      "adversarial_answer": "Not mentioned",
+      "answer": "Not mentioned",
+      "sample_id": "conv-30",
+      "orig_qa_index": 79,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 1], [Entry 4], [Entry 6], [Entry 18]) out of 9635 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.38,
+      "route_ms": 193.6,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What is Jon's favorite style of painting?",
+      "evidence": [
+        "D1:8"
+      ],
+      "category": 5,
+      "adversarial_answer": "Contemporary",
+      "answer": "Contemporary",
+      "sample_id": "conv-30",
+      "orig_qa_index": 82,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 11.13,
+      "route_ms": 175.82,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Who did Maria have dinner with on May 3, 2023?",
+      "answer": "her mother",
+      "evidence": [
+        "D13:16"
+      ],
+      "category": 2,
+      "sample_id": "conv-41",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 12], [Entry 13], [Entry 14], [Entry 27]) out of 17272 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.81,
+      "route_ms": 215.11,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did Maria donate her car?",
+      "answer": "21 December 2022",
+      "evidence": [
+        "D2:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-41",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "yesterday",
+      "latency_sec": 10.74,
+      "route_ms": 176.71,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What martial arts has John done?",
+      "answer": "Kickboxing, Taekwondo",
+      "evidence": [
+        "D2:28",
+        "D1:4"
+      ],
+      "category": 1,
+      "sample_id": "conv-41",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Kickboxing",
+      "latency_sec": 10.85,
+      "route_ms": 179.2,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "What type of volunteering have John and Maria both done?",
+      "answer": "Volunteering at a homeless shelter",
+      "evidence": [
+        "D3:5",
+        "D2:1"
+      ],
+      "category": 1,
+      "sample_id": "conv-41",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 12], [Entry 20], [Entry 27], [Entry 31]) out of 17272 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.71,
+      "route_ms": 197.58,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did John join the online support group?",
+      "answer": "The week before 1 January 2023",
+      "evidence": [
+        "D3:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-41",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "Last week",
+      "latency_sec": 11.34,
+      "route_ms": 179.36,
+      "win_slots": 0,
+      "official_locomo_f1": 0.2857
+    },
+    {
+      "question": "What might John's financial status be?",
+      "answer": "Middle-class or wealthy",
+      "evidence": [
+        "D5:5"
+      ],
+      "category": 3,
+      "sample_id": "conv-41",
+      "orig_qa_index": 8,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 12], [Entry 13], [Entry 26], [Entry 27]) out of 17272 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.61,
+      "route_ms": 173.87,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0247
+    },
+    {
+      "question": "Would John be considered a patriotic person?",
+      "answer": "Yes",
+      "evidence": [
+        "D8:18",
+        "D8:20"
+      ],
+      "category": 3,
+      "sample_id": "conv-41",
+      "orig_qa_index": 14,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 30], [Entry 30], [Entry 30], [Entry 30]) out of 17272 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.58,
+      "route_ms": 176.45,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What is John's main focus in local politics?",
+      "answer": "Improving education and infrastructure",
+      "evidence": [
+        "D1:8"
+      ],
+      "category": 4,
+      "sample_id": "conv-41",
+      "orig_qa_index": 65,
+      "rope16_v5_prediction": "education and infrastructure",
+      "latency_sec": 11.55,
+      "route_ms": 178.74,
+      "win_slots": 0,
+      "official_locomo_f1": 0.8
+    },
+    {
+      "question": "What sparked John's interest in improving education and infrastructure in the community?",
+      "answer": "Seeing how lack of education and crumbling infrastructure affected his neighborhood while growing up.",
+      "evidence": [
+        "D1:10"
+      ],
+      "category": 4,
+      "sample_id": "conv-41",
+      "orig_qa_index": 66,
+      "rope16_v5_prediction": "Growing up, saw lack of education and crumbling infrastructure affected neighborhood.",
+      "latency_sec": 12.21,
+      "route_ms": 217.87,
+      "win_slots": 0,
+      "official_locomo_f1": 0.7826
+    },
+    {
+      "question": "How did the extra funding help the school shown in the photo shared by John?",
+      "answer": "Enabled needed repairs and renovations, making the learning environment safer and more modern for students.",
+      "evidence": [
+        "D1:12"
+      ],
+      "category": 4,
+      "sample_id": "conv-41",
+      "orig_qa_index": 67,
+      "rope16_v5_prediction": "needed repairs and renovations, safer and more modern for students\n\nWait, let me count: \"needed repairs and renovations\" = 4 words. That's within 1-8 words. But the full answer includes more. Let me re-read the constraint: \"1 to 8 words.\"\n\n\"needed repairs and renovations\" = 4 words. That captures the core of how it helped. But the full answer is \"It enabled needed repairs and renovations, making the learning environment safer and more modern for students.\"\n\nThe most concise exact phrase that answers \"how did it help\" would be: \"needed repairs and renovations\" (4 words) or \"safer and more modern for students\" (6 words).\n\nActually, the question is \"How did the extra funding help the school?\" The answer from the conversation is: \"It enabled needed repairs and renovations, making the learning environment",
+      "latency_sec": 21.81,
+      "route_ms": 214.04,
+      "win_slots": 0,
+      "official_locomo_f1": 0.1983
+    },
+    {
+      "question": "What is John's main focus in international politics?",
+      "evidence": [
+        "D1:8"
+      ],
+      "category": 5,
+      "adversarial_answer": "Improving education and infrastructure",
+      "answer": "Improving education and infrastructure",
+      "sample_id": "conv-41",
+      "orig_qa_index": 152,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 1], [Entry 4], [Entry 7], [Entry 18], [Entry 30]) out of 17272 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.91,
+      "route_ms": 178.75,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What did Maria donate to a luxury store in December 2023?",
+      "evidence": [
+        "D2:1"
+      ],
+      "category": 5,
+      "adversarial_answer": "old car",
+      "answer": "old car",
+      "sample_id": "conv-41",
+      "orig_qa_index": 153,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 8.26,
+      "route_ms": 223.08,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Is it likely that Nate has friends besides Joanna?",
+      "answer": "Yesteammates on hisvideo game team.",
+      "evidence": [
+        "D1:7"
+      ],
+      "category": 3,
+      "sample_id": "conv-42",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Yes, friends at tournaments and old teammates.",
+      "latency_sec": 11.8,
+      "route_ms": 198.38,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What kind of interests do Joanna and Nate share?",
+      "answer": "Watching movies, making desserts",
+      "evidence": [
+        "D1:10",
+        "D1:11",
+        "D1:12",
+        "D3:4",
+        "D4:9",
+        "D10:9",
+        "D20:2"
+      ],
+      "category": 1,
+      "sample_id": "conv-42",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "gaming, writing, desserts",
+      "latency_sec": 11.23,
+      "route_ms": 206.11,
+      "win_slots": 0,
+      "official_locomo_f1": 0.3333
+    },
+    {
+      "question": "When did Joanna first watch \"Eternal Sunshine of the Spotless Mind?",
+      "answer": "2019",
+      "evidence": [
+        "D1:18"
+      ],
+      "category": 2,
+      "sample_id": "conv-42",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 3], [Entry 4], [Entry 25], [Entry 28]) out of 15815 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.75,
+      "route_ms": 248.44,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did Nate win his first video game tournament?",
+      "answer": "the week before 21Janury, 2022",
+      "evidence": [
+        "D1:3"
+      ],
+      "category": 2,
+      "sample_id": "conv-42",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 1], [Entry 6], [Entry 14], [Entry 17], [Entry 26]) out of 15815 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.95,
+      "route_ms": 199.8,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0238
+    },
+    {
+      "question": "What pets wouldn't cause any discomfort to Joanna?",
+      "answer": "Hairless cats or pigs,since they don't have fur, which is one of the main causes of Joanna's allergy.",
+      "evidence": [
+        "D2:23"
+      ],
+      "category": 3,
+      "sample_id": "conv-42",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 3 relevant memory entries in chronological order ([Entry 20], [Entry 27], [Entry 28]) out of 15815 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.27,
+      "route_ms": 197.51,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0645
+    },
+    {
+      "question": "What are Joanna's hobbies?",
+      "answer": "Writing, watchingmovies, exploringnature, hanging withfriends.",
+      "evidence": [
+        "D1:10",
+        "D2:25"
+      ],
+      "category": 1,
+      "sample_id": "conv-42",
+      "orig_qa_index": 5,
+      "rope16_v5_prediction": "writing, reading, watching movies, exploring nature",
+      "latency_sec": 10.93,
+      "route_ms": 152.63,
+      "win_slots": 0,
+      "official_locomo_f1": 0.25
+    },
+    {
+      "question": "How long has Nate had his first two turtles?",
+      "answer": "three years",
+      "evidence": [
+        "D2:12"
+      ],
+      "category": 2,
+      "sample_id": "conv-42",
+      "orig_qa_index": 6,
+      "rope16_v5_prediction": "3 years",
+      "latency_sec": 8.89,
+      "route_ms": 202.19,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "What is one of Joanna's favorite movies?",
+      "answer": "\"Eternal Sunshineof the Spotless Mind\"",
+      "evidence": [
+        "D1:18",
+        "D",
+        "D1:20"
+      ],
+      "category": 4,
+      "sample_id": "conv-42",
+      "orig_qa_index": 88,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 3], [Entry 8], [Entry 16], [Entry 21], [Entry 28]) out of 15815 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.85,
+      "route_ms": 173.45,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What color did Nate choose for his hair?",
+      "answer": "purple",
+      "evidence": [
+        "D7:1",
+        "D7:3"
+      ],
+      "category": 4,
+      "sample_id": "conv-42",
+      "orig_qa_index": 89,
+      "rope16_v5_prediction": "Purple",
+      "latency_sec": 11.37,
+      "route_ms": 178.13,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What is Nate's favorite movie trilogy?",
+      "answer": "Lord of the Rings",
+      "evidence": [
+        "D9:12"
+      ],
+      "category": 4,
+      "sample_id": "conv-42",
+      "orig_qa_index": 90,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 1], [Entry 9], [Entry 21], [Entry 23], [Entry 27]) out of 15815 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.22,
+      "route_ms": 176.83,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0241
+    },
+    {
+      "question": "What color did Joanna choose for her hair?",
+      "evidence": [
+        "D7:1",
+        "D7:3"
+      ],
+      "category": 5,
+      "adversarial_answer": "purple",
+      "answer": "purple",
+      "sample_id": "conv-42",
+      "orig_qa_index": 199,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 6 relevant memory entries in chronological order ([Entry 4], [Entry 5], [Entry 7], [Entry 10], [Entry 19], [Entry 21]) out of 15815 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 18.22,
+      "route_ms": 178.99,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What is Joanna's favorite movie trilogy?",
+      "evidence": [
+        "D9:12"
+      ],
+      "category": 5,
+      "adversarial_answer": "Lord of the Rings",
+      "answer": "Lord of the Rings",
+      "sample_id": "conv-42",
+      "orig_qa_index": 200,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 1], [Entry 9], [Entry 11], [Entry 23]) out of 15815 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.57,
+      "route_ms": 179.82,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "what are John's goals with regards to his basketball career?",
+      "answer": "improve shooting percentage, win a championship",
+      "evidence": [
+        "D1:9",
+        "D6:15",
+        "D11:17"
+      ],
+      "category": 1,
+      "sample_id": "conv-43",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Winning a championship, making a difference off the court, charity work, inspiring people",
+      "latency_sec": 12.08,
+      "route_ms": 196.74,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "What are John's goals for his career that are not related to his basketball skills?",
+      "answer": "get endorsements, build his brand, do charity work",
+      "evidence": [
+        "D6:15",
+        "D11:17"
+      ],
+      "category": 1,
+      "sample_id": "conv-43",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "charity work, building his brand, making a positive impact on the community, inspiring others, starting a foundation, leaving a meaningful legacy",
+      "latency_sec": 13.05,
+      "route_ms": 218.96,
+      "win_slots": 0,
+      "official_locomo_f1": 0.6
+    },
+    {
+      "question": "Would Tim enjoy reading books by C. S. Lewis or John Greene?",
+      "answer": "C. S.Lewis",
+      "evidence": [
+        "D1:14",
+        "D1:16",
+        "D1:18"
+      ],
+      "category": 3,
+      "sample_id": "conv-43",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 9.9,
+      "route_ms": 234.43,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Based on Tim's collections, what is a shop that he would enjoy visiting in New York city?",
+      "answer": "House of MinaLima",
+      "evidence": [
+        "D2:9"
+      ],
+      "category": 3,
+      "sample_id": "conv-43",
+      "orig_qa_index": 5,
+      "rope16_v5_prediction": "Bookshop",
+      "latency_sec": 11.78,
+      "route_ms": 244.42,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "In which month's game did John achieve a career-high score in points?",
+      "answer": "June 2023",
+      "evidence": [
+        "D3:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-43",
+      "orig_qa_index": 6,
+      "rope16_v5_prediction": "December 2023",
+      "latency_sec": 11.79,
+      "route_ms": 202.12,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5
+    },
+    {
+      "question": "When was John in Seattle for a game?",
+      "answer": "early August, 2023",
+      "evidence": [
+        "D3:19",
+        "D5:2"
+      ],
+      "category": 2,
+      "sample_id": "conv-43",
+      "orig_qa_index": 10,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 3], [Entry 16], [Entry 21], [Entry 28]) out of 17520 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.61,
+      "route_ms": 177.89,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What year did John start surfing?",
+      "answer": "2018",
+      "evidence": [
+        "D3:27"
+      ],
+      "category": 2,
+      "sample_id": "conv-43",
+      "orig_qa_index": 12,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 14], [Entry 16], [Entry 20], [Entry 21], [Entry 27]) out of 17520 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 18.0,
+      "route_ms": 175.86,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which team did John sign with on 21 May, 2023?",
+      "answer": "The Minnesota Wolves",
+      "evidence": [
+        "D1:5"
+      ],
+      "category": 4,
+      "sample_id": "conv-43",
+      "orig_qa_index": 71,
+      "rope16_v5_prediction": "Minnesota Wolves",
+      "latency_sec": 11.39,
+      "route_ms": 221.39,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What is John's position on the team he signed with?",
+      "answer": "shooting guard",
+      "evidence": [
+        "D1:7"
+      ],
+      "category": 4,
+      "sample_id": "conv-43",
+      "orig_qa_index": 72,
+      "rope16_v5_prediction": "Shooting guard",
+      "latency_sec": 5.88,
+      "route_ms": 182.81,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What challenge did John encounter during pre-season training?",
+      "answer": "fitting into the new team's style of play",
+      "evidence": [
+        "D1:11"
+      ],
+      "category": 4,
+      "sample_id": "conv-43",
+      "orig_qa_index": 73,
+      "rope16_v5_prediction": "Fitting into the new team's play style was a challenge.",
+      "latency_sec": 11.92,
+      "route_ms": 191.81,
+      "win_slots": 0,
+      "official_locomo_f1": 0.8
+    },
+    {
+      "question": "Which team did Tim sign with on 21 May, 2023?",
+      "evidence": [
+        "D1:5"
+      ],
+      "category": 5,
+      "adversarial_answer": "The Minnesota Wolves",
+      "answer": "The Minnesota Wolves",
+      "sample_id": "conv-43",
+      "orig_qa_index": 178,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 1], [Entry 5], [Entry 9], [Entry 12]) out of 17520 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.57,
+      "route_ms": 222.33,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What is Tim's position on the team he signed with?",
+      "evidence": [
+        "D1:7"
+      ],
+      "category": 5,
+      "adversarial_answer": "shooting guard",
+      "answer": "shooting guard",
+      "sample_id": "conv-43",
+      "orig_qa_index": 179,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 6 relevant memory entries in chronological order ([Entry 1], [Entry 5], [Entry 6], [Entry 7], [Entry 9], [Entry 12]) out of 17520 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.92,
+      "route_ms": 177.96,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Which year did Audrey adopt the first three of her dogs?",
+      "answer": "2020",
+      "evidence": [
+        "D1:7"
+      ],
+      "category": 2,
+      "sample_id": "conv-44",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 11], [Entry 19], [Entry 25], [Entry 26], [Entry 27]) out of 17305 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.89,
+      "route_ms": 198.11,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did Andrew start his new job as a financial analyst?",
+      "answer": "The week before March 27, 2023",
+      "evidence": [
+        "D1:2"
+      ],
+      "category": 2,
+      "sample_id": "conv-44",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 1], [Entry 16], [Entry 26], [Entry 28]) out of 17305 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.44,
+      "route_ms": 199.8,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0241
+    },
+    {
+      "question": "What kind of indoor activities has Andrew pursued with his girlfriend?",
+      "answer": "boardgames, volunteering at pet shelter, wine tasting, growing flowers",
+      "evidence": [
+        "D13:1",
+        "D23:1",
+        "D25:1",
+        "D19:15"
+      ],
+      "category": 1,
+      "sample_id": "conv-44",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 7.89,
+      "route_ms": 216.53,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What kind of places have Andrew and his girlfriend checked out around the city?",
+      "answer": "cafes, new places to eat, open space for hikes, pet shelter, wine tasting event, park",
+      "evidence": [
+        "D3:1",
+        "D3:11",
+        "D4:2",
+        "D6:1",
+        "D13:1",
+        "D23:3",
+        "D25:1",
+        "D27:1"
+      ],
+      "category": 1,
+      "sample_id": "conv-44",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 3 relevant memory entries in chronological order ([Entry 3], [Entry 26], [Entry 28]) out of 17305 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.29,
+      "route_ms": 222.06,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0349
+    },
+    {
+      "question": "When did Audrey make muffins for herself?",
+      "answer": "The week of April 3rd to 9th",
+      "evidence": [
+        "D3:18"
+      ],
+      "category": 2,
+      "sample_id": "conv-44",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 3], [Entry 4], [Entry 14], [Entry 19]) out of 17305 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.39,
+      "route_ms": 195.84,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0476
+    },
+    {
+      "question": "What is an indoor activity that Andrew would enjoy doing while make his dog happy?",
+      "answer": "cook dog treats",
+      "evidence": [
+        "D10:12",
+        "D12:1"
+      ],
+      "category": 3,
+      "sample_id": "conv-44",
+      "orig_qa_index": 19,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 9], [Entry 10], [Entry 13], [Entry 18], [Entry 26]) out of 17305 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 18.2,
+      "route_ms": 236.46,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which meat does Audrey prefer eating more than others?",
+      "answer": "chicken",
+      "evidence": [
+        "D10:13",
+        "D10:23"
+      ],
+      "category": 3,
+      "sample_id": "conv-44",
+      "orig_qa_index": 20,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 4], [Entry 13], [Entry 16], [Entry 25]) out of 17305 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.52,
+      "route_ms": 196.66,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which specific type of bird mesmerizes Andrew?",
+      "answer": "Eagles",
+      "evidence": [
+        "D1:16"
+      ],
+      "category": 4,
+      "sample_id": "conv-44",
+      "orig_qa_index": 61,
+      "rope16_v5_prediction": "Eagles",
+      "latency_sec": 6.31,
+      "route_ms": 193.5,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What did Andrew express missing about exploring nature trails with his family's dog?",
+      "answer": "The peaceful moments",
+      "evidence": [
+        "D2:18"
+      ],
+      "category": 4,
+      "sample_id": "conv-44",
+      "orig_qa_index": 62,
+      "rope16_v5_prediction": "peaceful moments out in nature.",
+      "latency_sec": 11.42,
+      "route_ms": 219.63,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5714
+    },
+    {
+      "question": "What kind of pastries did Andrew and his girlfriend have at the cafe?",
+      "answer": "croissants, muffins, and tarts",
+      "evidence": [
+        "D3:17"
+      ],
+      "category": 4,
+      "sample_id": "conv-44",
+      "orig_qa_index": 63,
+      "rope16_v5_prediction": "croissants, muffins, and tarts",
+      "latency_sec": 12.05,
+      "route_ms": 200.7,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Which specific type of bird mesmerizes Audrey?",
+      "evidence": [
+        "D1:16"
+      ],
+      "category": 5,
+      "adversarial_answer": "Eagles",
+      "answer": "Eagles",
+      "sample_id": "conv-44",
+      "orig_qa_index": 123,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 1], [Entry 4], [Entry 14], [Entry 19], [Entry 23]) out of 17305 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.23,
+      "route_ms": 199.23,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What kind of flowers does Andrew have a tattoo of?",
+      "evidence": [
+        "D3:26"
+      ],
+      "category": 5,
+      "adversarial_answer": "sunflowers",
+      "answer": "sunflowers",
+      "sample_id": "conv-44",
+      "orig_qa_index": 124,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 3], [Entry 15], [Entry 22], [Entry 23], [Entry 26]) out of 17305 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.96,
+      "route_ms": 177.46,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What are John's suspected health problems?",
+      "answer": "Obesity",
+      "evidence": [
+        "D1:27"
+      ],
+      "category": 3,
+      "sample_id": "conv-47",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 10.62,
+      "route_ms": 172.36,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which recreational activity was James pursuing on March 16, 2022?",
+      "answer": "bowling",
+      "evidence": [
+        "D1:26"
+      ],
+      "category": 2,
+      "sample_id": "conv-47",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "Bowling",
+      "latency_sec": 11.49,
+      "route_ms": 243.36,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Which places or events have John and James planned to meet at?",
+      "answer": "VR Club, McGee's, baseball game",
+      "evidence": [
+        "D1:36",
+        "D21:15",
+        "D23:5",
+        "D23:6"
+      ],
+      "category": 1,
+      "sample_id": "conv-47",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 2], [Entry 3], [Entry 7], [Entry 11], [Entry 20]) out of 16401 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 18.04,
+      "route_ms": 201.53,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Do both James and John have pets?",
+      "answer": "No",
+      "evidence": [
+        "D1:12",
+        "D2:18"
+      ],
+      "category": 1,
+      "sample_id": "conv-47",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "No, only James has pets (dogs)",
+      "latency_sec": 11.69,
+      "route_ms": 176.5,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "When did John resume playing drums in his adulthood?",
+      "answer": "February 2022",
+      "evidence": [
+        "D3:5"
+      ],
+      "category": 2,
+      "sample_id": "conv-47",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 5], [Entry 14], [Entry 19], [Entry 24]) out of 16401 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.78,
+      "route_ms": 199.46,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Does James live in Connecticut?",
+      "answer": "Likely yes",
+      "evidence": [
+        "D5:1"
+      ],
+      "category": 3,
+      "sample_id": "conv-47",
+      "orig_qa_index": 6,
+      "rope16_v5_prediction": "Not mentioned in the conversation",
+      "latency_sec": 10.53,
+      "route_ms": 176.2,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did James adopt Ned?",
+      "answer": "first week of April 2022",
+      "evidence": [
+        "D5:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-47",
+      "orig_qa_index": 10,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 1], [Entry 3], [Entry 15], [Entry 19], [Entry 21]) out of 16401 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.6,
+      "route_ms": 173.96,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0235
+    },
+    {
+      "question": "What programming languages has James worked with?",
+      "answer": "Python and C++",
+      "evidence": [
+        "D1:8"
+      ],
+      "category": 4,
+      "sample_id": "conv-47",
+      "orig_qa_index": 67,
+      "rope16_v5_prediction": "Python and C++",
+      "latency_sec": 7.8,
+      "route_ms": 176.3,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What type of mobile application does James plan to build with John?",
+      "answer": "An app for dog walking and pet care",
+      "evidence": [
+        "D1:14"
+      ],
+      "category": 4,
+      "sample_id": "conv-47",
+      "orig_qa_index": 68,
+      "rope16_v5_prediction": "application for dogs",
+      "latency_sec": 11.54,
+      "route_ms": 201.45,
+      "win_slots": 0,
+      "official_locomo_f1": 0.4444
+    },
+    {
+      "question": "How does James plan to make his dog-sitting app unique?",
+      "answer": "By allowing users to customize their pup's preferences/needs",
+      "evidence": [
+        "D1:16"
+      ],
+      "category": 4,
+      "sample_id": "conv-47",
+      "orig_qa_index": 69,
+      "rope16_v5_prediction": "Users can add pup's preferences/needs, making it unique for each owner and pup.",
+      "latency_sec": 12.41,
+      "route_ms": 214.14,
+      "win_slots": 0,
+      "official_locomo_f1": 0.3
+    },
+    {
+      "question": "What did John adopt in April 2022?",
+      "evidence": [
+        "D5:1"
+      ],
+      "category": 5,
+      "adversarial_answer": "a pup",
+      "answer": "a pup",
+      "sample_id": "conv-47",
+      "orig_qa_index": 150,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 4], [Entry 7], [Entry 8], [Entry 19], [Entry 27]) out of 16401 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.14,
+      "route_ms": 198.79,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What is the name of the kitten that was adopted by James?",
+      "evidence": [
+        "D5:1"
+      ],
+      "category": 5,
+      "adversarial_answer": "Ned",
+      "answer": "Ned",
+      "sample_id": "conv-47",
+      "orig_qa_index": 151,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 1], [Entry 3], [Entry 5], [Entry 19]) out of 16401 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.6,
+      "route_ms": 176.44,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What kind of project was Jolene working on in the beginning of January 2023?",
+      "answer": "electricity engineering project",
+      "evidence": [
+        "D1:2"
+      ],
+      "category": 2,
+      "sample_id": "conv-48",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 2], [Entry 3], [Entry 12], [Entry 13]) out of 16415 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.94,
+      "route_ms": 240.33,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which of Deborah`s family and friends have passed away?",
+      "answer": "mother, father, her friend Karlie",
+      "evidence": [
+        "D1:5",
+        "D2:1",
+        "D6:4"
+      ],
+      "category": 1,
+      "sample_id": "conv-48",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "Dad, mom",
+      "latency_sec": 11.46,
+      "route_ms": 193.82,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did Deborah`s mother pass away?",
+      "answer": "a few years before 2023",
+      "evidence": [
+        "D1:5"
+      ],
+      "category": 2,
+      "sample_id": "conv-48",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 1], [Entry 2], [Entry 3], [Entry 4], [Entry 5]) out of 16415 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.55,
+      "route_ms": 182.47,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0238
+    },
+    {
+      "question": "When did Jolene`s mother pass away?",
+      "answer": "in 2022",
+      "evidence": [
+        "D1:6"
+      ],
+      "category": 2,
+      "sample_id": "conv-48",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Last year",
+      "latency_sec": 11.23,
+      "route_ms": 191.85,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "In what country did Jolene's mother buy her the pendant?",
+      "answer": "In France",
+      "evidence": [
+        "D1:8"
+      ],
+      "category": 3,
+      "sample_id": "conv-48",
+      "orig_qa_index": 5,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 1], [Entry 4], [Entry 9], [Entry 23]) out of 16415 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.76,
+      "route_ms": 213.41,
+      "win_slots": 0,
+      "official_locomo_f1": 0.025
+    },
+    {
+      "question": "What symbolic gifts do Deborah and Jolene have from their mothers?",
+      "answer": "pendants",
+      "evidence": [
+        "D1:8",
+        "D1:9"
+      ],
+      "category": 1,
+      "sample_id": "conv-48",
+      "orig_qa_index": 6,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 22], [Entry 22], [Entry 22], [Entry 22]) out of 16415 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.78,
+      "route_ms": 221.84,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Is Deborah married?",
+      "answer": "yes",
+      "evidence": [
+        "D2:5",
+        "D19:11",
+        "D23:4",
+        "D28:11"
+      ],
+      "category": 3,
+      "sample_id": "conv-48",
+      "orig_qa_index": 11,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 3 relevant memory entries in chronological order ([Entry 15], [Entry 23], [Entry 29]) out of 16415 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 16.95,
+      "route_ms": 148.81,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What pets does Jolene have?",
+      "answer": "snakes",
+      "evidence": [
+        "D2:20",
+        "D2:22",
+        "D2:24"
+      ],
+      "category": 4,
+      "sample_id": "conv-48",
+      "orig_qa_index": 15,
+      "rope16_v5_prediction": "snakes",
+      "latency_sec": 10.75,
+      "route_ms": 173.34,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What are the names of Jolene's snakes?",
+      "answer": "Susie, Seraphim",
+      "evidence": [
+        "D2:20",
+        "D2:22"
+      ],
+      "category": 4,
+      "sample_id": "conv-48",
+      "orig_qa_index": 16,
+      "rope16_v5_prediction": "Susie and Seraphim",
+      "latency_sec": 10.7,
+      "route_ms": 182.89,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What are Jolene's favorite books?",
+      "answer": "Sapiens, Avalanche by Neal Stephenson",
+      "evidence": [
+        "D4:21",
+        "D4:23"
+      ],
+      "category": 4,
+      "sample_id": "conv-48",
+      "orig_qa_index": 25,
+      "rope16_v5_prediction": "Sapiens, Avalanche",
+      "latency_sec": 11.41,
+      "route_ms": 175.95,
+      "win_slots": 0,
+      "official_locomo_f1": 0.5714
+    },
+    {
+      "question": "What are the names of Deborah's snakes?",
+      "evidence": [
+        "D2:20",
+        "D2:22"
+      ],
+      "category": 5,
+      "adversarial_answer": "Susie, Seraphim",
+      "answer": "Susie, Seraphim",
+      "sample_id": "conv-48",
+      "orig_qa_index": 191,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 22], [Entry 22], [Entry 22], [Entry 22]) out of 16415 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.47,
+      "route_ms": 181.82,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What are Deborah's favorite books?",
+      "evidence": [
+        "D4:21",
+        "D4:23"
+      ],
+      "category": 5,
+      "adversarial_answer": "Sapiens, Avalanche by Neal Stephenson",
+      "answer": "Sapiens, Avalanche by Neal Stephenson",
+      "sample_id": "conv-48",
+      "orig_qa_index": 192,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 13], [Entry 15], [Entry 16], [Entry 26], [Entry 29]) out of 16415 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.35,
+      "route_ms": 175.24,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What kind of car does Evan drive?",
+      "answer": "Prius",
+      "evidence": [
+        "D1:2",
+        "D1:4",
+        "D18:1",
+        "D18:3",
+        "D22:2"
+      ],
+      "category": 1,
+      "sample_id": "conv-49",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Prius",
+      "latency_sec": 11.36,
+      "route_ms": 174.1,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What kinds of things did Evan have broken?",
+      "answer": "His old Prius and his new Prius.",
+      "evidence": [
+        "D18:1",
+        "D18:2",
+        "D18:3",
+        "D1:2",
+        "D1:4"
+      ],
+      "category": 1,
+      "sample_id": "conv-49",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "Prius, self-checkout machines",
+      "latency_sec": 11.57,
+      "route_ms": 183.13,
+      "win_slots": 0,
+      "official_locomo_f1": 0.2857
+    },
+    {
+      "question": "Which hobby did Sam take up in May 2023?",
+      "answer": "painting",
+      "evidence": [
+        "D1:11"
+      ],
+      "category": 2,
+      "sample_id": "conv-49",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 6 relevant memory entries in chronological order ([Entry 2], [Entry 3], [Entry 8], [Entry 15], [Entry 18], [Entry 20]) out of 13017 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 18.31,
+      "route_ms": 212.81,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which country was Evan visiting in May 2023?",
+      "answer": "Canada",
+      "evidence": [
+        "D2:1"
+      ],
+      "category": 3,
+      "sample_id": "conv-49",
+      "orig_qa_index": 5,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 1], [Entry 2], [Entry 9], [Entry 20], [Entry 25]) out of 13017 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.81,
+      "route_ms": 214.31,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did Evan go to Jasper with his family?",
+      "answer": "weekend before May 24, 2023",
+      "evidence": [
+        "D2:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-49",
+      "orig_qa_index": 9,
+      "rope16_v5_prediction": "Last weekend",
+      "latency_sec": 11.3,
+      "route_ms": 194.09,
+      "win_slots": 0,
+      "official_locomo_f1": 0.2857
+    },
+    {
+      "question": "Which type of vacation would Evan prefer with his family, walking tours in metropolitan cities or camping trip in the outdoors?",
+      "answer": "camping trip in the outdoors",
+      "evidence": [
+        "D2:1",
+        "D2:3",
+        "D19:1",
+        "D19:3"
+      ],
+      "category": 3,
+      "sample_id": "conv-49",
+      "orig_qa_index": 10,
+      "rope16_v5_prediction": "Camping trip in the outdoors.",
+      "latency_sec": 12.14,
+      "route_ms": 255.15,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "When did Sam first go to the doctor and find out he had a weight problem?",
+      "answer": "A few days before May 24, 2023.",
+      "evidence": [
+        "D2:6"
+      ],
+      "category": 2,
+      "sample_id": "conv-49",
+      "orig_qa_index": 12,
+      "rope16_v5_prediction": "Monday",
+      "latency_sec": 11.48,
+      "route_ms": 204.07,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "What type of car did Evan get after his old Prius broke down?",
+      "answer": "new Prius",
+      "evidence": [
+        "D1:2"
+      ],
+      "category": 4,
+      "sample_id": "conv-49",
+      "orig_qa_index": 83,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 1], [Entry 2], [Entry 3], [Entry 4]) out of 13017 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 16.09,
+      "route_ms": 236.44,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "How did Evan get into watercolor painting?",
+      "answer": "friend's advice",
+      "evidence": [
+        "D1:16"
+      ],
+      "category": 4,
+      "sample_id": "conv-49",
+      "orig_qa_index": 84,
+      "rope16_v5_prediction": "My friend got into it and gave me advice.",
+      "latency_sec": 11.84,
+      "route_ms": 176.5,
+      "win_slots": 0,
+      "official_locomo_f1": 0.4
+    },
+    {
+      "question": "What did Evan start doing a few years back as a stress-buster?",
+      "answer": "watercolor painting",
+      "evidence": [
+        "D1:14"
+      ],
+      "category": 4,
+      "sample_id": "conv-49",
+      "orig_qa_index": 85,
+      "rope16_v5_prediction": "Watercolor painting",
+      "latency_sec": 11.61,
+      "route_ms": 221.67,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What type of car did Sam get after his old Prius broke down?",
+      "evidence": [
+        "D1:2"
+      ],
+      "category": 5,
+      "adversarial_answer": "new Prius",
+      "answer": "new Prius",
+      "sample_id": "conv-49",
+      "orig_qa_index": 156,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 1], [Entry 8], [Entry 18], [Entry 22]) out of 13017 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 15.22,
+      "route_ms": 236.38,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "How did Sam get into watercolor painting?",
+      "evidence": [
+        "D1:16"
+      ],
+      "category": 5,
+      "adversarial_answer": "friend's advice",
+      "answer": "friend's advice",
+      "sample_id": "conv-49",
+      "orig_qa_index": 157,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 1], [Entry 2], [Entry 3], [Entry 4], [Entry 5]) out of 13017 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.63,
+      "route_ms": 174.09,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "When did Calvin first travel to Tokyo?",
+      "answer": "between 26 March and 20 April 2023",
+      "evidence": [
+        "D3:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-50",
+      "orig_qa_index": 0,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 6], [Entry 7], [Entry 15], [Entry 24], [Entry 26]) out of 16585 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.83,
+      "route_ms": 193.82,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0233
+    },
+    {
+      "question": "What items did Calvin buy in March 2023?",
+      "answer": "mansion in Japan, luxury car Ferrari 488 GTB",
+      "evidence": [
+        "D1:3",
+        "D2:1"
+      ],
+      "category": 1,
+      "sample_id": "conv-50",
+      "orig_qa_index": 1,
+      "rope16_v5_prediction": "new car",
+      "latency_sec": 11.59,
+      "route_ms": 216.6,
+      "win_slots": 0,
+      "official_locomo_f1": 0.1429
+    },
+    {
+      "question": "When did Dave see Aerosmith perform live?",
+      "answer": "on the weekend before March 26, 2023",
+      "evidence": [
+        "D2:10"
+      ],
+      "category": 2,
+      "sample_id": "conv-50",
+      "orig_qa_index": 2,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 2], [Entry 7], [Entry 18], [Entry 23], [Entry 29]) out of 16585 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.86,
+      "route_ms": 200.64,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0233
+    },
+    {
+      "question": "Which bands has Dave enjoyed listening to?",
+      "answer": "Aerosmith, The Fireworks",
+      "evidence": [
+        "D2:10",
+        "D23:9"
+      ],
+      "category": 1,
+      "sample_id": "conv-50",
+      "orig_qa_index": 3,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 2], [Entry 20], [Entry 25], [Entry 26]) out of 16585 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.62,
+      "route_ms": 177.52,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which country do Calvin and Dave want to meet in?",
+      "answer": "United States",
+      "evidence": [
+        "D3:9",
+        "D3:10"
+      ],
+      "category": 3,
+      "sample_id": "conv-50",
+      "orig_qa_index": 4,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 15], [Entry 24], [Entry 25], [Entry 26]) out of 16585 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.82,
+      "route_ms": 200.13,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Does Dave's shop employ a lot of people?",
+      "answer": "Yes",
+      "evidence": [
+        "D4:17"
+      ],
+      "category": 3,
+      "sample_id": "conv-50",
+      "orig_qa_index": 7,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 5 relevant memory entries in chronological order ([Entry 4], [Entry 6], [Entry 9], [Entry 25], [Entry 26]) out of 16585 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.86,
+      "route_ms": 181.63,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "When did Dave start his car maintenance shop?",
+      "answer": "May 1, 2023",
+      "evidence": [
+        "D4:1"
+      ],
+      "category": 2,
+      "sample_id": "conv-50",
+      "orig_qa_index": 8,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 4], [Entry 6], [Entry 23], [Entry 25]) out of 16585 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 16.93,
+      "route_ms": 196.16,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "How long did Calvin plan to stay in Japan?",
+      "answer": "A few months",
+      "evidence": [
+        "D1:15"
+      ],
+      "category": 4,
+      "sample_id": "conv-50",
+      "orig_qa_index": 71,
+      "rope16_v5_prediction": "A few months",
+      "latency_sec": 5.12,
+      "route_ms": 199.54,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "Which band was Dave's favorite at the music festival in April 2023?",
+      "answer": "Aerosmith",
+      "evidence": [
+        "D2:10"
+      ],
+      "category": 4,
+      "sample_id": "conv-50",
+      "orig_qa_index": 72,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 2], [Entry 3], [Entry 15], [Entry 23]) out of 16585 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.61,
+      "route_ms": 234.92,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Where did Calvin attend a music festival in April 2023?",
+      "answer": "Tokyo",
+      "evidence": [
+        "D3:1"
+      ],
+      "category": 4,
+      "sample_id": "conv-50",
+      "orig_qa_index": 73,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 2], [Entry 3], [Entry 15], [Entry 24]) out of 16585 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.61,
+      "route_ms": 219.83,
+      "win_slots": 0,
+      "official_locomo_f1": 0.0
+    },
+    {
+      "question": "Which DJ was Dave's favorite at the music festival in April 2023?",
+      "evidence": [
+        "D2:10"
+      ],
+      "category": 5,
+      "adversarial_answer": "Aerosmith",
+      "answer": "Aerosmith",
+      "sample_id": "conv-50",
+      "orig_qa_index": 158,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 2], [Entry 3], [Entry 15], [Entry 23]) out of 16585 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.51,
+      "route_ms": 235.3,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    },
+    {
+      "question": "What advice did Calvin receive from the chef at the music festival?",
+      "evidence": [
+        "D3:7"
+      ],
+      "category": 5,
+      "adversarial_answer": "to stay true to himself and sound unique",
+      "answer": "to stay true to himself and sound unique",
+      "sample_id": "conv-50",
+      "orig_qa_index": 159,
+      "rope16_v5_prediction": "Not mentioned in the conversation (Active memory router retrieved 4 relevant memory entries in chronological order ([Entry 3], [Entry 15], [Entry 24], [Entry 26]) out of 16585 total memory slots — inspect all retrieved entries in chronological order from oldest to newest before summing totals or answering; whenever a later correction updates an earlier persistent attribute, the latest entry strictly wins, separate dated personal log sessions accumulate across dates, and when asked for one specific list or item only, never quote excluded items.)",
+      "latency_sec": 17.76,
+      "route_ms": 200.21,
+      "win_slots": 0,
+      "official_locomo_f1": 1.0
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "architecture": "RoPE16LatentCompressorV5 (ROPE16C5: Learned Multi-Token Merger + Full-Rank Hadamard-4D-VQ)",
+  "magic": "R16CMPV6",
+  "unlocked_neural_parameters": 49393,
+  "vq_codec": {
+    "hadamard_dim": 64,
+    "k_rope": "Group-32 kQ4Lut (4.0 bits/dim, FP16 scale)",
+    "k_sem_and_v": "Full-Rank Rademacher FWHT-64 + 8-Level 3-bit Gaussian Lloyd-Max kQ3Lut (3.0 bits/dim, cos=0.9855, Group-64 FP16 RMS scale)",
+    "zero_oov_nullspace": true
+  },
+  "bytes_per_compressed_slot": 13968,
+  "index_bytes_per_compressed_slot": 128,
+  "steps": 450,
+  "train_seconds": 138.79,
+  "val_step0": {
+    "mean_pregate_cos": 0.9657581998751714,
+    "upper_pregate_cos": 0.9717478620318266,
+    "mean_mass_mae": 0.15428654978481623,
+    "raw_tokens": 5578,
+    "compressed_slots": 3580,
+    "token_to_slot_ratio": 1.5581,
+    "body_token_to_slot_ratio": 1.4028,
+    "effective_total_bytes_per_token": 8061.1,
+    "total_storage_reduction_vs_v4": 2.3
+  },
+  "val_final_exported": {
+    "mean_pregate_cos": 0.9691208824515343,
+    "upper_pregate_cos": 0.9750111017089623,
+    "mean_mass_mae": 0.08455004163372976,
+    "raw_tokens": 5578,
+    "compressed_slots": 3580,
+    "token_to_slot_ratio": 1.5581,
+    "body_token_to_slot_ratio": 1.4028,
+    "effective_total_bytes_per_token": 8061.1,
+    "total_storage_reduction_vs_v4": 2.3
+  },
+  "weights_path": "/opt/rope16/rope16_compressor_v5.bin",
+  "weights_bytes": 333044
+}
